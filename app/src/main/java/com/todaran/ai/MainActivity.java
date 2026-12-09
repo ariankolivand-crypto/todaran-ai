@@ -84,3 +84,4 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
         @JavascriptInterface public void startNfcScan() { runOnUiThread(() -> beginNfcScan()); }
     }
 }
+// Fresh APK build trigger; Bluetooth implementation is intentionally absent.
