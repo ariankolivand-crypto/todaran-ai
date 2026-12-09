@@ -203,7 +203,10 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
     }
     @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(requestCode, permissions, results);
-        if (requestCode == REQUEST_BT_SCAN) {\n            if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) beginBluetoothScan(pendingBluetoothTarget);\n            else tellPage("برای جست‌وجوی دستگاه‌ها، مجوز Nearby devices لازم است.");\n        } else if (requestCode == REQUEST_BT_CONNECT) {
+        if (requestCode == REQUEST_BT_SCAN) {
+            if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) beginBluetoothScan(pendingBluetoothTarget);
+            else tellPage("برای جست‌وجوی دستگاه‌ها، مجوز Nearby devices لازم است.");
+        } else if (requestCode == REQUEST_BT_CONNECT) {
             if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) openBluetoothSettings(pendingBluetoothTarget);
             else tellPage("برای استفاده از بلوتوث، مجوز Nearby devices لازم است.");
         }
@@ -214,7 +217,10 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
 
     private class AndroidBridge {
         @JavascriptInterface public void startNfcScan() { runOnUiThread(() -> beginNfcScan()); }
-        @JavascriptInterface public void startBluetoothScan(String deviceName) {\n            String target = deviceName == null ? "" : deviceName.trim();\n            runOnUiThread(() -> beginBluetoothScan(target));\n        }\n        @JavascriptInterface public void connectBluetooth(String deviceName) {
+        @JavascriptInterface public void startBluetoothScan(String deviceName) {
+            String target = deviceName == null ? "" : deviceName.trim();
+            runOnUiThread(() -> beginBluetoothScan(target));
+        }\n        @JavascriptInterface public void connectBluetooth(String deviceName) {
             String target = deviceName == null ? "" : deviceName.trim();
             runOnUiThread(() -> openBluetoothSettings(target));
         }
