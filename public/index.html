@@ -17,15 +17,66 @@ button,textarea{font:inherit}.app{max-width:1180px;margin:auto;padding:18px;heig
 .messages{max-width:820px;margin:auto;display:flex;flex-direction:column;gap:18px}.msg{display:flex;gap:10px;align-items:flex-start}.msg.user{flex-direction:row-reverse}.avatar{flex:0 0 32px;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:#6577f533;color:#aab5ff;font-size:13px}.user .avatar{background:#43d8d022;color:#5ee4dc}.bubble{max-width:min(82%,720px);padding:13px 16px;border:1px solid var(--line);background:#ffffff09;border-radius:17px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.user .bubble{background:#6678f51b;border-color:#8491ff30}.typing{color:var(--muted);font-size:13px}
 .composer{padding:15px 20px 18px;border-top:1px solid var(--line)}.inputbox{max-width:850px;margin:auto;display:flex;gap:10px;align-items:flex-end;padding:10px 12px;background:#090e1e;border:1px solid #7888ff3b;border-radius:18px;box-shadow:0 8px 35px #0004}.inputbox textarea{resize:none;flex:1;max-height:150px;min-height:44px;background:transparent;border:0;outline:0;color:white;padding:10px 4px;line-height:1.7}.inputbox textarea::placeholder{color:#7e88a8}.send{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#7788ff,#35cfc7);font-size:20px;color:#07101c}.hint{text-align:center;color:#737e9d;font-size:10px;margin-top:9px}.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:20px}.modal.open{display:grid}.dialog{width:min(440px,100%);background:#11182b;border:1px solid var(--line);border-radius:20px;padding:22px}.dialog p{color:var(--muted);font-size:13px;line-height:1.8}.dialog button{margin-top:12px;padding:10px 14px;border-radius:11px;border:1px solid var(--line);background:#ffffff0d;color:white;cursor:pointer}
 @media(max-width:720px){.app{padding:8px;grid-template-columns:1fr;gap:0}.side{display:none}.main{border-radius:19px}.content{padding:17px}.welcome{margin-top:12vh}.suggest{grid-template-columns:1fr}.top{padding:13px 15px}.composer{padding:12px}.bubble{max-width:88%}}
+
+/* Todaran Neon redesign: home, chat and navigation drawer */
+:root{--a:#9b35ff;--b:#6415dc;--line:rgba(174,100,255,.25)}
+body{background:radial-gradient(ellipse at 4% 5%,#381064 0,transparent 34%),radial-gradient(ellipse at 95% 85%,#21094b 0,transparent 38%),#080610}
+.app{grid-template-columns:1fr;max-width:1040px;padding:12px}
+.side{display:none}
+.main{border-color:#7130ae66;background:linear-gradient(160deg,rgba(17,9,34,.96),rgba(7,7,18,.96));box-shadow:0 20px 90px #6b20bb22}
+.logo,.orb{background:linear-gradient(135deg,#d35cff,#6716df);box-shadow:0 0 35px #9a27ff77}
+.top{border-color:#8138bb55}
+.iconbtn{border-color:#8f42c755}
+.new,.send{background:linear-gradient(120deg,#a52cff,#6414d7);color:white;box-shadow:0 7px 25px #851bdb55}
+.content{background:radial-gradient(ellipse at 50% 20%,#2b0e4b33,transparent 60%)}
+.welcome{margin:4vh auto 0;max-width:700px}
+.heroCrown{width:102px;height:102px;margin:0 auto 15px;border:1px solid #c05cff88;border-radius:50%;display:grid;place-items:center;font-size:53px;color:#c45cff;background:radial-gradient(circle,#6415a855,#170a2b);box-shadow:0 0 55px #a52cff55}
+.heroTag{font-size:12px;color:#d58cff;letter-spacing:.5px;margin-bottom:8px}
+.welcome h1{font-size:clamp(25px,4vw,36px);background:linear-gradient(90deg,#fff,#e3a9ff);background-clip:text;color:transparent}
+.sub{color:#b9a7ce}
+.heroPrompt{display:flex;align-items:center;gap:10px;margin:25px auto 28px;padding:9px 10px 9px 15px;border:1px solid #a34ce877;border-radius:22px;background:#1a102a;box-shadow:0 12px 35px #0006;max-width:600px}
+.heroPrompt span{color:#d18aff;font-size:22px}
+.heroPrompt input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font:inherit;padding:9px}
+.heroPrompt input::placeholder{color:#927aa8}
+.heroPrompt button{border:0;border-radius:15px;width:43px;height:43px;background:linear-gradient(135deg,#bd49ff,#7114e5);color:white;font-size:20px}
+.featureTitle{text-align:right;font-size:14px;font-weight:700;margin:8px 0 12px;color:#e8d7f5}
+.featureTitle span{color:#ffcb54}
+.suggest{gap:12px;margin-top:0}
+.suggest button{min-height:100px;border-radius:19px;background:linear-gradient(145deg,#211332,#110d1d);border-color:#8c42c544;display:flex;flex-direction:column;gap:5px;padding:15px}
+.suggest button b{font-size:22px;color:#c56aff}
+.suggest button strong{color:#f3eaff;font-size:13px}
+.suggest button small{color:#a995bc;font-size:11px}
+.suggest button:hover{border-color:#c25cff;background:#2b1740}
+.msg .avatar{background:#7c20c833;color:#d99aff}
+.user .avatar{background:#35bdb522;color:#5ee4dc}
+.user .bubble{background:linear-gradient(120deg,#6820a9aa,#40117b99);border-color:#c06aff55}
+.bubble{background:#1b1328;border-color:#8240ad55}
+.inputbox{background:#160d24;border-color:#a34ce877;border-radius:22px}
+.send{border-radius:50%}
+.drawerShade{position:fixed;inset:0;background:#030007b8;backdrop-filter:blur(5px);z-index:20;opacity:0;pointer-events:none;transition:.25s}
+.drawer{position:fixed;z-index:21;right:0;top:0;height:100dvh;width:min(340px,88vw);padding:24px 20px;background:linear-gradient(160deg,#160923,#080610);border-left:1px solid #9a3de966;box-shadow:-20px 0 70px #0009;transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column;gap:9px}
+.drawer.open{transform:translateX(0)}
+.drawerShade.open{opacity:1;pointer-events:auto}
+.drawerClose{align-self:flex-start;border:0;background:#ffffff0d;color:white;border-radius:12px;width:38px;height:38px;font-size:25px}
+.drawerBrand{text-align:center;padding:6px 0 24px}
+.drawerLogo{margin:auto auto 10px;width:76px;height:76px;border:1px solid #bc4dff88;border-radius:50%;display:grid;place-items:center;color:#c34dff;font-size:42px;box-shadow:0 0 35px #9e22ff55}
+.drawerBrand h2{margin:0;font-size:21px;direction:ltr}.drawerBrand em{color:#c45cff;font-style:normal}.drawerBrand p{margin:5px 0;color:#a994bc;font-size:12px}
+.drawerItem{display:flex;align-items:center;gap:14px;padding:13px 15px;border:0;border-radius:13px;background:transparent;color:#e8dcf3;text-align:right;font:inherit;cursor:pointer}
+.drawerItem span{flex:1}.drawerItem.active,.drawerItem:hover{background:linear-gradient(100deg,#8119d8,#3c145f);box-shadow:0 8px 25px #7513c733}
+.premiumCard{margin-top:auto;text-align:center;padding:18px;border:1px solid #a85b4877;border-radius:20px;background:radial-gradient(ellipse at top,#65311c55,transparent 70%),#1c1020}
+.goldCrown{font-size:36px;color:#ffc44f}.premiumCard strong{display:block;color:#ffca58}.premiumCard p{font-size:12px;color:#c7a6a0;margin:6px}.premiumCard small{color:#ffd58b}
+.drawerVersion{text-align:center;color:#8f7a9e;font-size:10px;padding-top:8px}
+@media(min-width:721px){.app{height:100dvh}.content{padding:30px}.welcome{margin-top:5vh}.drawer{width:350px}}
+@media(max-width:720px){.app{padding:6px}.welcome{margin-top:5vh}.heroCrown{width:88px;height:88px;font-size:45px}.suggest{grid-template-columns:repeat(2,1fr)}.suggest button{min-height:95px;padding:12px 9px}.heroPrompt{margin:22px auto}.top{padding:11px 12px}.drawer{padding:20px 17px}}
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><div class="logo">✦</div><div><strong>توداران AI</strong><small>INTELLIGENCE STUDIO</small></div></div>
 <button class="new" id="newChat">＋ گفتگوی جدید</button><div class="section">گفتگوهای اخیر</div><div class="history" id="history"></div>
 <div class="sidefoot"><span class="status"><i class="dot" id="statusDot"></i><span id="statusText">در حال بررسی اتصال</span></span><span>v1.0</span></div></aside>
-<main class="main"><header class="top"><div><strong>توداران AI</strong><br><small id="modelLabel">دستیار هوشمند شخصی</small></div><div class="actions"><button class="iconbtn" id="clearChat" title="پاک کردن گفتگو">⌫</button><button class="iconbtn" id="settings" title="وضعیت سیستم">⚙</button></div></header>
-<section class="content" id="content"><div class="welcome" id="welcome"><div class="orb">✦</div><h1>چه کاری از دستم برمیاد؟</h1><div class="sub">من توداران AI هستم؛ دستیار هوشمند اختصاصی تو.</div><div class="suggest"><button data-prompt="برای امروز یک برنامه مفید و متعادل پیشنهاد بده.">✧ برنامه‌ریزی روزانه</button><button data-prompt="یک موضوع علمی جالب را ساده و دقیق توضیح بده.">⌁ یادگیری و کشف</button><button data-prompt="برای ساخت یک وب‌سایت مدرن ایده بده.">⌘ ایده‌پردازی و برنامه‌نویسی</button><button data-prompt="به من در یادگیری زبان انگلیسی کمک کن.">文 تمرین زبان</button></div></div><div class="messages" id="messages"></div></section>
+<main class="main"><header class="top"><div><strong>توداران AI</strong><br><small id="modelLabel">دستیار هوشمند شخصی</small></div><div class="actions"><button class="iconbtn" id="menuToggle" title="منو">☰</button><button class="iconbtn" id="clearChat" title="پاک کردن گفتگو">⌫</button><button class="iconbtn" id="settings" title="وضعیت سیستم">⚙</button></div></header>
+<section class="content" id="content"><div class="welcome" id="welcome"><div class="heroCrown">♛</div><div class="heroTag">قدرت هوش مصنوعی در دستان تو</div><h1>سلام! به توداران AI خوش اومدی</h1><div class="sub">من دستیار هوشمند تو هستم؛ برای فکر کردن، یاد گرفتن و ساختن.</div><div class="heroPrompt" id="heroPrompt"><span>✦</span><input id="heroInput" placeholder="هر سؤالی داری از من بپرس..." /><button id="heroSend">➤</button></div><div class="featureTitle">امکانات توداران <span>✦</span></div><div class="suggest"><button data-prompt="برای امروز یک برنامه مفید و متعادل پیشنهاد بده."><b>⚡</b><strong>پاسخ سریع</strong><small>در چند ثانیه</small></button><button data-prompt="یک موضوع علمی جالب را ساده و دقیق توضیح بده."><b>🧠</b><strong>هوش پیشرفته</strong><small>یادگیری و کشف</small></button><button data-prompt="برای ساخت یک وب‌سایت مدرن ایده بده."><b>🛡️</b><strong>کمک در پروژه‌ها</strong><small>ایده تا اجرا</small></button><button data-prompt="به من در یادگیری زبان انگلیسی کمک کن."><b>💎</b><strong>همیشه در دسترس</strong><small>دستیار شخصی تو</small></button></div></div><div class="messages" id="messages"></div></section>
 <footer class="composer"><form class="inputbox" id="chatForm"><textarea id="prompt" rows="1" placeholder="پیامت رو برای توداران AI بنویس..." required></textarea><button class="send" type="submit" aria-label="ارسال">➤</button></form><div class="hint">پاسخ‌های هوش مصنوعی ممکن است نیاز به بررسی داشته باشند.</div></footer></main></div>
-<div class="modal" id="modal"><div class="dialog"><strong>وضعیت توداران AI</strong><p id="healthInfo">در حال بررسی...</p><button id="closeModal">بستن</button></div></div>
+<div class="drawerShade" id="drawerShade"></div><aside class="drawer" id="drawer"><button class="drawerClose" id="drawerClose">×</button><div class="drawerBrand"><div class="drawerLogo">♛</div><h2>Todaran <em>AI</em></h2><p>قدرت هوش، در دستان تو</p></div><button class="drawerItem active" id="drawerHome">⌂ <span>خانه</span></button><button class="drawerItem" id="drawerHistory">◷ <span>تاریخچه چت</span></button><button class="drawerItem" id="drawerPremium">♛ <span>پرمیوم</span></button><button class="drawerItem" id="drawerSettings">⚙ <span>تنظیمات</span></button><button class="drawerItem" id="drawerAbout">ⓘ <span>درباره ما</span></button><div class="premiumCard"><div class="goldCrown">♛</div><strong>نسخه پرمیوم</strong><p>امکانات بیشتر، تجربه بهتر</p><small>به‌زودی</small></div><div class="drawerVersion">Todaran AI v1.1</div></aside><div class="modal" id="modal"><div class="dialog"><strong>وضعیت توداران AI</strong><p id="healthInfo">در حال بررسی...</p><button id="closeModal">بستن</button></div></div>
 <script>
 const $=s=>document.querySelector(s), content=$("#content"), messagesEl=$("#messages"), promptEl=$("#prompt");
 let chats=JSON.parse(localStorage.getItem("todaran_chats")||"[]"), current=[];
@@ -40,5 +91,17 @@ $("#chatForm").addEventListener("submit",e=>{e.preventDefault();send(promptEl.va
 document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>send(b.dataset.prompt));
 $("#newChat").onclick=()=>{current=[];window.chatId=null;renderMessages();promptEl.focus()};$("#clearChat").onclick=()=>{current=[];window.chatId=null;renderMessages()};
 $("#settings").onclick=async()=>{$("#modal").classList.add("open");$("#healthInfo").textContent="در حال بررسی وضعیت سرور...";try{const r=await fetch("/api/health");const d=await r.json();$("#healthInfo").textContent=`سرور: ${d.ok?"متصل":"نامتصل"} | مدل: ${d.model} | موتور هوش مصنوعی: ${d.aiConfigured?"فعال":"نیازمند ثبت کلید API در سرور"}`;$("#statusText").textContent=d.aiConfigured?"موتور آماده":"نیازمند تنظیم API";$("#statusDot").style.background=d.aiConfigured?"#55d99b":"#e6b45e";$("#modelLabel").textContent=d.model}catch{$("#healthInfo").textContent="ارتباط با سرور برقرار نشد."}};$("#closeModal").onclick=()=>$("#modal").classList.remove("open");$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.remove("open")};
+
+const menuOpen=()=>{$("#drawer").classList.add("open");$("#drawerShade").classList.add("open")};
+const menuClose=()=>{$("#drawer").classList.remove("open");$("#drawerShade").classList.remove("open")};
+$("#menuToggle").onclick=menuOpen;$("#drawerClose").onclick=menuClose;$("#drawerShade").onclick=menuClose;
+$("#drawerHome").onclick=()=>{current=[];window.chatId=null;renderMessages();menuClose()};
+$("#drawerHistory").onclick=()=>{menuClose();$("#history").scrollIntoView({behavior:"smooth"})};
+$("#drawerPremium").onclick=()=>{menuClose();$("#healthInfo").textContent="امکانات پرمیوم در نسخه‌های آینده اضافه می‌شود." ;$("#modal").classList.add("open")};
+$("#drawerSettings").onclick=()=>{menuClose();$("#settings").click()};
+$("#drawerAbout").onclick=()=>{menuClose();$("#healthInfo").textContent="توداران AI؛ دستیار هوشمند اختصاصی توداران." ;$("#modal").classList.add("open")};
+$("#heroSend").onclick=()=>send($("#heroInput").value);
+$("#heroInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();send($("#heroInput").value)}});
+
 renderHistory();renderMessages();fetch("/api/health").then(r=>r.json()).then(d=>{$("#statusText").textContent=d.aiConfigured?"موتور آماده":"نیازمند تنظیم API";$("#statusDot").style.background=d.aiConfigured?"#55d99b":"#e6b45e";$("#modelLabel").textContent=d.model}).catch(()=>{$("#statusText").textContent="سرور در دسترس نیست"});
 </script></body></html>
