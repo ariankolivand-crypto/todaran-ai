@@ -249,8 +249,19 @@ function renderMessages(){ $("#welcome").style.display=current.length?"none":"bl
 function addBubble(role,text,scroll=true){const row=document.createElement("div");row.className="msg "+(role==="user"?"user":"");const av=document.createElement("div");av.className="avatar";av.textContent=role==="user"?"ش":"✦";const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;row.append(av,bubble);messagesEl.append(row);if(scroll)content.scrollTop=content.scrollHeight}
 function syncChat(){const title=(current.find(m=>m.role==="user")?.text||"گفتگوی جدید").slice(0,34);const found=chats.findIndex(c=>c.id===window.chatId);const item={id:window.chatId||String(Date.now()),title,messages:current};if(found>=0)chats[found]=item;else chats.unshift(item);window.chatId=item.id;save()}
 async function send(text){if(!text.trim())return;$("#welcome").style.display="none";current.push({role:"user",text});addBubble("user",text);promptEl.value="";promptEl.style.height="44px";syncChat();
-const btMatch=text.match(/(?:به|با)\s*(?:بلوتوث\s*)?(.+?)\s*(?:وصل شو|اتصال بزن|وصل\s*کن|connect)/i);
-if(btMatch){const device=btMatch[1].replace(/^(?:بلوتوث\\s*)/i,"").trim();if(window.AndroidBridge&&AndroidBridge.startBluetoothScan){addBubble("model","در حال جست‌وجوی دستگاه‌های بلوتوث برای «"+device+"»…");AndroidBridge.startBluetoothScan(device);return;}addBubble("model","برای اتصال بلوتوث، نسخه اندروید توداران AI را باز کن. مرورگر وب به اتصال بلوتوث سیستمی دسترسی کامل ندارد.");return;}
+const asksBluetooth=/(بلوتوث|bluetooth)/i.test(text);
+const asksScan=/(اسکن|جست.?وجو|پیدا\s*کن|دستگاه.?های\s*(?:اطراف|بلوتوث)|لیست\s*دستگاه)/i.test(text);
+const connectMatch=text.match(/(?:به|با)\s*(?:بلوتوث\s*)?(.+?)\s*(?:وصل\s*شو|اتصال\s*بزن|وصل\s*کن|pair|connect)/i);
+if(asksBluetooth&&(asksScan||connectMatch)){
+  if(window.AndroidBridge&&AndroidBridge.startBluetoothScan){
+    const device=connectMatch?connectMatch[1].replace(/^بلوتوث\s*/i,"").trim():"";
+    addBubble("model",device?"در حال اسکن واقعی اندروید برای پیدا کردن «"+device+"»…":"در حال اسکن واقعی دستگاه‌های بلوتوث اطراف با اندروید…");
+    AndroidBridge.startBluetoothScan(device);
+  }else{
+    addBubble("model","برای اسکن واقعی بلوتوث، برنامه اندروید توداران AI را باز کن؛ نسخه وب نمی‌تواند فهرست واقعی دستگاه‌های بلوتوث گوشی را بخواند.");
+  }
+  return;
+}
 const loading=document.createElement("div");loading.className="typing";loading.textContent="توداران AI در حال فکر کردن است...";messagesEl.append(loading);content.scrollTop=content.scrollHeight;
 try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:current.slice(-30)})});const d=await r.json();if(!r.ok)throw new Error(d.error||"خطا در دریافت پاسخ");current.push({role:"model",text:d.answer});loading.remove();addBubble("model",d.answer);syncChat()}catch(e){loading.remove();current.pop();addBubble("model","⚠️ "+e.message);}}
 $("#chatForm").addEventListener("submit",e=>{e.preventDefault();send(promptEl.value)});promptEl.addEventListener("input",()=>{promptEl.style.height="44px";promptEl.style.height=Math.min(promptEl.scrollHeight,150)+"px"});promptEl.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#chatForm").requestSubmit()}});
@@ -273,5 +284,16 @@ renderHistory();renderMessages();
 $("#nfcScan").onclick=()=>{if(window.AndroidBridge&&AndroidBridge.startNfcScan){AndroidBridge.startNfcScan()}else{addBubble("model","برای خواندن تگ NFC، نسخه اندروید توداران AI را نصب کن؛ مرورگر وب به NFC بومی دسترسی مستقیم ندارد.")}};
 window.onNfcTag=(value)=>{addBubble("model","تگ NFC خوانده شد:\\n"+value);};
 window.onBluetoothStatus=(value)=>{addBubble("model",value);};
+window.onBluetoothResults=(devices)=>{
+  if(!Array.isArray(devices)){addBubble("model","پاسخ اسکن بلوتوث معتبر نبود.");return;}
+  if(devices.length===0){addBubble("model","نتیجه واقعی اسکن: هیچ دستگاهی پیدا نشد.");return;}
+  addBubble("model","نتیجه واقعی اسکن اندروید ("+devices.length+" دستگاه):");
+  devices.forEach((device,index)=>{
+    const name=typeof device.name==="string"&&device.name.trim()?device.name:"نامشخص";
+    const paired=device.bondState==="paired";
+    const state=paired?"جفت‌شده (Pair شده)":"پیدا شده؛ هنوز Pair نشده";
+    addBubble("model",(index+1)+". "+name+" — "+state+" — وضعیت اتصال: نامشخص");
+  });
+};
 fetch("/api/health").then(r=>r.json()).then(d=>{$("#statusText").textContent=d.aiConfigured?"موتور آماده":"نیازمند تنظیم API";$("#statusDot").style.background=d.aiConfigured?"#55d99b":"#e6b45e";$("#modelLabel").textContent=d.model}).catch(()=>{$("#statusText").textContent="سرور در دسترس نیست"});
 </script></body></html>
