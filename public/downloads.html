@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d1c"><meta name="description" content="مرکز دانلود رسمی توداران AI؛ همیشه آخرین نسخه برنامه">
+<title>مرکز دانلود | توداران AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 15% 0%,#28366e 0,transparent 42%),radial-gradient(ellipse at 95% 100%,#075c61 0,transparent 35%),#080b16;color:#f5f7ff;font-family:Vazirmatn,system-ui,sans-serif;display:grid;place-items:center}.wrap{width:min(100%,560px)}.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}.logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#8c9aff,#42d8d0);display:grid;place-items:center;color:#07101d;font-weight:900;font-size:23px;box-shadow:0 10px 30px #4f87ff55}.eyebrow{color:#91a5ff;font-size:12px}.top h1{font-size:19px;margin:2px 0}.card{padding:26px;border:1px solid #ffffff24;border-radius:28px;background:linear-gradient(145deg,#ffffff1b,#ffffff08);backdrop-filter:blur(28px);box-shadow:0 25px 90px #0008}.tag{display:inline-flex;padding:6px 11px;border-radius:30px;background:#48d6bf20;color:#65e8d0;font-size:12px}.card h2{font-size:26px;margin:15px 0 7px}.sub{color:#aab4d1;font-size:14px;line-height:2}.version{margin:22px 0;padding:15px;border:1px solid #ffffff18;border-radius:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}.version strong{font-size:18px}.muted{color:#9ba7c7;font-size:12px}.download{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;padding:16px;border-radius:17px;text-decoration:none;color:#06111c;font-weight:900;background:linear-gradient(110deg,#8c9cff,#50e0d0);box-shadow:0 12px 30px #5d8eff45;transition:.2s}.download:hover{transform:translateY(-2px);filter:brightness(1.08)}.download.disabled{opacity:.5;pointer-events:none;filter:grayscale(1)}.status{margin-top:14px;text-align:center;color:#9daaca;font-size:12px;min-height:24px}.notes{margin-top:22px;padding-top:18px;border-top:1px solid #ffffff18;color:#aab4d1;font-size:12px;line-height:2}.notes a,.back{color:#8eafff;text-decoration:none}.back{display:block;text-align:center;margin-top:22px;font-size:13px}.error{color:#ffb4a9}@media(max-width:420px){body{padding:15px}.card{padding:21px}.card h2{font-size:23px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="logo">T</div><div><div class="eyebrow">TODARAN PROJECTS</div><h1>مرکز دانلود توداران</h1></div></header>
+<section class="card">
+<span class="tag">● انتشار خودکار نسخه‌های جدید</span>
+<h2>توداران AI</h2>
+<p class="sub">آخرین نسخه رسمی برنامه را از اینجا دریافت کن. با انتشار هر نسخه جدید، لینک دانلود این صفحه خودکار به‌روز می‌شود.</p>
+<div class="version"><div><div class="muted">آخرین نسخه منتشرشده</div><strong id="version">در حال بررسی…</strong></div><div class="muted" id="date">—</div></div>
+<a id="download" class="download disabled" href="#" rel="noopener">دریافت فایل APK <span>↓</span></a>
+<div id="status" class="status">در حال دریافت اطلاعات انتشار…</div>
+<div class="notes">• فایل فقط پس از ساخت موفق اندروید منتشر می‌شود.<br>• برای نصب، ممکن است لازم باشد اجازه نصب برنامه از این منبع را در تنظیمات اندروید فعال کنی.<br>• اگر نسخه‌ای هنوز منتشر نشده باشد، لینک دانلود فعال نمی‌شود.</div>
+</section>
+<a class="back" href="/">بازگشت به توداران AI</a>
+</main>
+<script>
+(async()=>{const v=document.getElementById('version'),d=document.getElementById('date'),a=document.getElementById('download'),s=document.getElementById('status');try{const r=await fetch('https://api.github.com/repos/ariankolivand-crypto/todaran-ai/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status===404?'هنوز نسخه‌ای منتشر نشده است.':'دریافت اطلاعات نسخه ناموفق بود.');const x=await r.json();const asset=(x.assets||[]).find(z=>z.name==='Todaran-AI.apk');v.textContent=x.tag_name||x.name||'آخرین نسخه';d.textContent=x.published_at?new Date(x.published_at).toLocaleDateString('fa-IR'):'منتشرشده';if(!asset)throw new Error('فایل APK در انتشار آخر پیدا نشد.');a.href=asset.browser_download_url;a.classList.remove('disabled');s.textContent='آماده دانلود · '+(asset.size?((asset.size/1048576).toFixed(1)+' MB'):'APK');}catch(e){v.textContent='در دسترس نیست';s.textContent=e.message;s.classList.add('error');}})();
+</script></body></html>
