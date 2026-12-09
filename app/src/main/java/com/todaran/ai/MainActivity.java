@@ -220,7 +220,8 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
         @JavascriptInterface public void startBluetoothScan(String deviceName) {
             String target = deviceName == null ? "" : deviceName.trim();
             runOnUiThread(() -> beginBluetoothScan(target));
-        }\n        @JavascriptInterface public void connectBluetooth(String deviceName) {
+        }
+        @JavascriptInterface public void connectBluetooth(String deviceName) {
             String target = deviceName == null ? "" : deviceName.trim();
             runOnUiThread(() -> openBluetoothSettings(target));
         }
