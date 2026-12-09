@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b16"><meta name="description" content="توداران AI؛ دستیار هوشمند اختصاصی">
+<meta name="theme-color" content="#ffffff"><meta name="description" content="توداران AI؛ دستیار هوشمند اختصاصی">
 <title>توداران AI</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
@@ -68,6 +68,52 @@ body{background:radial-gradient(ellipse at 4% 5%,#381064 0,transparent 34%),radi
 .drawerVersion{text-align:center;color:#8f7a9e;font-size:10px;padding-top:8px}
 @media(min-width:721px){.app{height:100dvh}.content{padding:30px}.welcome{margin-top:5vh}.drawer{width:350px}}
 @media(max-width:720px){.app{padding:6px}.welcome{margin-top:5vh}.heroCrown{width:88px;height:88px;font-size:45px}.suggest{grid-template-columns:repeat(2,1fr)}.suggest button{min-height:95px;padding:12px 9px}.heroPrompt{margin:22px auto}.top{padding:11px 12px}.drawer{padding:20px 17px}}
+
+/* White edition: replace dark surfaces with white while keeping text readable */
+:root{color-scheme:light;--bg:#fff;--panel:rgba(255,255,255,.96);--line:rgba(112,65,160,.17);--muted:#71677d;--text:#21172b}
+html,body{background:#fff!important;color:#241b2d!important}
+body{background:radial-gradient(ellipse at 4% 5%,#f3eaff 0,transparent 36%),radial-gradient(ellipse at 95% 85%,#eee6ff 0,transparent 38%),#fff!important;color:#241b2d!important}
+.side,.main{background:#fff!important;border-color:#e7d9f4!important;box-shadow:0 12px 40px rgba(90,45,130,.09)!important}
+.main{background:linear-gradient(160deg,#fff,#fdfbff)!important}
+.top,.composer{border-color:#eadff3!important}
+.top strong,.brand strong,.welcome h1,.featureTitle,.drawerBrand h2{color:#281b35}
+.top small,.sub,.section,.sidefoot,.hint,.drawerBrand p,.drawerVersion{color:#756982!important}
+.history button{color:#51445f!important}
+.history button:hover,.iconbtn,.drawerClose{background:#f6f0fb!important;color:#4b3260!important}
+.content{background:radial-gradient(ellipse at 50% 20%,#f7efff 0,transparent 65%)!important}
+.heroCrown{background:radial-gradient(circle,#f0ddff,#fff)!important;color:#8e2ad4!important;border-color:#d7b5f0!important;box-shadow:0 8px 30px rgba(130,50,180,.12)!important}
+.heroTag,.heroPrompt span,.featureTitle span{color:#8e35c9!important}
+.welcome h1{background:none!important;color:#291a37!important}
+.sub{color:#74677e!important}
+.heroPrompt{background:#fff!important;border-color:#dfc7f0!important;box-shadow:0 8px 28px rgba(90,45,130,.10)!important}
+.heroPrompt input{color:#261a31!important}
+.heroPrompt input::placeholder{color:#9a8da4!important}
+.suggest button{background:#fff!important;border-color:#e7d9f2!important;color:#382744!important;box-shadow:0 5px 18px rgba(80,40,120,.05)}
+.suggest button strong{color:#382744!important}
+.suggest button small{color:#81738c!important}
+.suggest button:hover{background:#f8f1ff!important;border-color:#c99ce8!important}
+.bubble{background:#fff!important;color:#2d2235!important;border-color:#e7d9f2!important;box-shadow:0 4px 14px rgba(70,40,100,.05)}
+.user .bubble{background:#f3eaff!important;border-color:#dfc5f3!important;color:#38204a!important}
+.msg .avatar{background:#f1e4ff!important;color:#8b37c3!important}
+.user .avatar{background:#e2faf7!important;color:#168f83!important}
+.inputbox{background:#fff!important;border-color:#d9c0ec!important;box-shadow:0 7px 25px rgba(70,40,100,.08)!important}
+.inputbox textarea{color:#281b35!important}
+.inputbox textarea::placeholder{color:#9a8da4!important}
+.send{color:#fff!important}
+.modal{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(8px)}
+.dialog{background:#fff!important;color:#2b2034!important;border-color:#e5d7f0!important;box-shadow:0 20px 60px rgba(70,40,100,.16)}
+.dialog p{color:#71647d!important}
+.dialog button{background:#f7f1fb!important;color:#4b3260!important}
+.drawerShade{background:rgba(255,255,255,.72)!important}
+.drawer{background:linear-gradient(160deg,#fff,#fbf8ff)!important;border-left-color:#e4d3f0!important;box-shadow:-15px 0 45px rgba(70,40,100,.12)!important}
+.drawerLogo{background:#f8efff!important;border-color:#dcb9f0!important;color:#8e35c9!important}
+.drawerItem{color:#4a3b55!important}
+.drawerItem.active,.drawerItem:hover{background:#f1e4fb!important;color:#7625ad!important;box-shadow:none!important}
+.premiumCard{background:linear-gradient(145deg,#fff9e9,#fff)!important;border-color:#ecd8a8!important}
+.premiumCard strong,.goldCrown{color:#b17a14!important}
+.premiumCard p{color:#7d6a45!important}
+.drawerClose{background:#f5eef9!important;color:#5a4568!important}
+@media(max-width:720px){.main{background:#fff!important}.content{background:#fff!important}}
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><div class="logo">✦</div><div><strong>توداران AI</strong><small>INTELLIGENCE STUDIO</small></div></div>
