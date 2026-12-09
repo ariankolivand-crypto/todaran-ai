@@ -5,6 +5,9 @@ import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.Intent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.nfc.NfcAdapter;
 import android.nfc.Tag;
@@ -18,16 +21,35 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import android.app.AlertDialog;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.nio.charset.Charset;
 import java.util.Locale;
 
 public class MainActivity extends Activity implements NfcAdapter.ReaderCallback {
     private static final String APP_URL = "https://todaran-ai.onrender.com";
     private static final int REQUEST_BT_CONNECT = 4102;
+    private static final int REQUEST_BT_SCAN = 4103;
     private WebView webView;
     private NfcAdapter nfcAdapter;
     private boolean scanRequested = false;
     private String pendingBluetoothTarget = "";
+    private final LinkedHashMap<String, BluetoothDevice> discoveredDevices = new LinkedHashMap<>();
+    private boolean receiverRegistered = false;
+    private final Handler btHandler = new Handler(Looper.getMainLooper());
+    private final Runnable finishScan = () -> finishBluetoothScan();
+    private final BroadcastReceiver btReceiver = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            String action = intent.getAction();
+            if (BluetoothDevice.ACTION_FOUND.equals(action)) {
+                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                if (device != null) { try { discoveredDevices.put(device.getAddress(), device); } catch (SecurityException ignored) {} }
+            } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(action)) finishBluetoothScan();
+        }
+    };
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -84,6 +106,68 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
         return out.toString();
     }
 
+    private void beginBluetoothScan(String target) {
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        if (adapter == null) { tellPage("این گوشی بلوتوث ندارد."); return; }
+        pendingBluetoothTarget = target == null ? "" : target.trim();
+        try {
+            if (!adapter.isEnabled()) { startActivity(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)); tellPage("بلوتوث خاموش بود؛ آن را روشن کن و دوباره فرمان بده."); return; }
+            ArrayList<String> needed = new ArrayList<>();
+            if (Build.VERSION.SDK_INT >= 31) {
+                if (checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) needed.add(Manifest.permission.BLUETOOTH_SCAN);
+                if (checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) needed.add(Manifest.permission.BLUETOOTH_CONNECT);
+            } else if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) needed.add(Manifest.permission.ACCESS_FINE_LOCATION);
+            if (!needed.isEmpty()) { requestPermissions(needed.toArray(new String[0]), REQUEST_BT_SCAN); return; }
+            discoveredDevices.clear();
+            IntentFilter filter = new IntentFilter(BluetoothDevice.ACTION_FOUND);
+            filter.addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED);
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(btReceiver, filter, Context.RECEIVER_NOT_EXPORTED); else registerReceiver(btReceiver, filter);
+            receiverRegistered = true;
+            adapter.cancelDiscovery();
+            if (!adapter.startDiscovery()) { finishBluetoothScan(); tellPage("اسکن بلوتوث شروع نشد؛ بلوتوث و مجوزها را بررسی کن."); return; }
+            tellPage("در حال جست‌وجوی دستگاه‌های بلوتوث اطراف…");
+            btHandler.removeCallbacks(finishScan); btHandler.postDelayed(finishScan, 15000);
+        } catch (SecurityException e) { tellPage("مجوز Nearby devices یا Bluetooth Scan داده نشد."); }
+    }
+
+    private void finishBluetoothScan() {
+        btHandler.removeCallbacks(finishScan);
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        try { if (adapter != null && adapter.isDiscovering()) adapter.cancelDiscovery(); } catch (SecurityException ignored) {}
+        if (receiverRegistered) { try { unregisterReceiver(btReceiver); } catch (Exception ignored) {} receiverRegistered = false; }
+        showBluetoothResults();
+    }
+
+    private void showBluetoothResults() {
+        ArrayList<BluetoothDevice> devices = new ArrayList<>(discoveredDevices.values());
+        if (devices.isEmpty()) { tellPage("دستگاهی پیدا نشد. بلوتوث دستگاه مقصد را روشن و نزدیک گوشی نگه دار؛ بعضی تلویزیون‌ها قابل کشف نیستند."); return; }
+        ArrayList<String> labels = new ArrayList<>();
+        int suggested = -1;
+        for (int i = 0; i < devices.size(); i++) {
+            BluetoothDevice d = devices.get(i); String name = "دستگاه بلوتوث";
+            try { if (d.getName() != null) name = d.getName(); } catch (SecurityException ignored) {}
+            labels.add(name + (d.getBondState() == BluetoothDevice.BOND_BONDED ? " • جفت‌شده" : ""));
+            if (!pendingBluetoothTarget.isEmpty() && name.toLowerCase(Locale.ROOT).contains(pendingBluetoothTarget.toLowerCase(Locale.ROOT))) suggested = i;
+        }
+        final int matched = suggested;
+        new AlertDialog.Builder(this).setTitle("دستگاه‌های بلوتوث پیدا‌شده")
+            .setItems(labels.toArray(new String[0]), (dialog, which) -> pairOrOpenDevice(devices.get(which)))
+            .setNegativeButton("بستن", (dialog, which) -> tellPage("انتخاب دستگاه لغو شد.")).show();
+        if (matched >= 0) tellPage("دستگاه موردنظر پیدا شد: " + labels.get(matched) + "؛ آن را از فهرست انتخاب کن.");
+    }
+
+    private void pairOrOpenDevice(BluetoothDevice device) {
+        try {
+            if (device.getBondState() == BluetoothDevice.BOND_BONDED) {
+                tellPage("دستگاه از قبل جفت شده است؛ تنظیمات بلوتوث باز می‌شود تا اتصال/خروجی صدا را انتخاب کنی.");
+            } else {
+                boolean started = device.createBond();
+                tellPage(started ? "درخواست جفت‌سازی ارسال شد؛ پنجره سیستم را تأیید کن. اتصال و پخش صدا به پشتیبانی دستگاه و انتخاب خروجی صدا بستگی دارد." : "شروع جفت‌سازی ممکن نشد؛ از تنظیمات بلوتوث گوشی اقدام کن.");
+            }
+            startActivity(new Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS));
+        } catch (SecurityException e) { tellPage("مجوز Bluetooth Connect لازم است."); }
+    }
+
     private void openBluetoothSettings(String target) {
         BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
         if (adapter == null) { tellPage("این گوشی بلوتوث ندارد."); return; }
@@ -119,7 +203,7 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
     }
     @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(requestCode, permissions, results);
-        if (requestCode == REQUEST_BT_CONNECT) {
+        if (requestCode == REQUEST_BT_SCAN) {\n            if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) beginBluetoothScan(pendingBluetoothTarget);\n            else tellPage("برای جست‌وجوی دستگاه‌ها، مجوز Nearby devices لازم است.");\n        } else if (requestCode == REQUEST_BT_CONNECT) {
             if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) openBluetoothSettings(pendingBluetoothTarget);
             else tellPage("برای استفاده از بلوتوث، مجوز Nearby devices لازم است.");
         }
@@ -130,7 +214,7 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
 
     private class AndroidBridge {
         @JavascriptInterface public void startNfcScan() { runOnUiThread(() -> beginNfcScan()); }
-        @JavascriptInterface public void connectBluetooth(String deviceName) {
+        @JavascriptInterface public void startBluetoothScan(String deviceName) {\n            String target = deviceName == null ? "" : deviceName.trim();\n            runOnUiThread(() -> beginBluetoothScan(target));\n        }\n        @JavascriptInterface public void connectBluetooth(String deviceName) {
             String target = deviceName == null ? "" : deviceName.trim();
             runOnUiThread(() -> openBluetoothSettings(target));
         }
