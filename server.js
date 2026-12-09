@@ -12,6 +12,7 @@ const VEXA_URL = "https://vexa-ai.pages.dev/chat";
 const SYSTEM_PROMPT = "تو توداران AI هستی؛ یک دستیار فارسی‌زبان دقیق، مودب، مفید و شفاف. پاسخ را متناسب با زبان کاربر بده. اگر چیزی را نمی‌دانی، صادقانه بگو. اطلاعات شخصی یا رمزهای محرمانه را درخواست نکن.";
 
 app.disable("x-powered-by");
+app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "1mb" }));
 app.use("/api/", rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: "draft-7", legacyHeaders: false }));
