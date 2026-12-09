@@ -1,7 +1,8 @@
 package com.todaran.ai;
 
+import android.Manifest;
 import android.app.Activity;
-import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.nfc.NfcAdapter;
 import android.nfc.Tag;
 import android.nfc.tech.Ndef;
@@ -15,13 +16,18 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class MainActivity extends Activity implements NfcAdapter.ReaderCallback {
     private static final String APP_URL = "https://todaran-ai.onrender.com";
+    private static final int DEVICE_PERMISSION_REQUEST = 4102;
     private WebView webView;
     private NfcAdapter nfcAdapter;
     private boolean scanRequested = false;
+    private boolean permissionPromptStarted = false;
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         nfcAdapter = NfcAdapter.getDefaultAdapter(this);
@@ -29,11 +35,52 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setDomStorageEnabled(true);
         webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                if (!permissionPromptStarted) {
+                    permissionPromptStarted = true;
+                    requestNearbyDevicePermissions();
+                }
+            }
+        });
         webView.setWebChromeClient(new WebChromeClient());
         webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
         setContentView(webView);
         if (state == null) webView.loadUrl(APP_URL); else webView.restoreState(state);
+    }
+
+    private void requestNearbyDevicePermissions() {
+        List<String> needed = new ArrayList<>();
+        if (Build.VERSION.SDK_INT >= 31) {
+            if (checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED)
+                needed.add(Manifest.permission.BLUETOOTH_SCAN);
+            if (checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED)
+                needed.add(Manifest.permission.BLUETOOTH_CONNECT);
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (checkSelfPermission(Manifest.permission.NEARBY_WIFI_DEVICES) != PackageManager.PERMISSION_GRANTED)
+                needed.add(Manifest.permission.NEARBY_WIFI_DEVICES);
+        }
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
+            needed.add(Manifest.permission.ACCESS_FINE_LOCATION);
+
+        if (!needed.isEmpty()) {
+            requestPermissions(needed.toArray(new String[0]), DEVICE_PERMISSION_REQUEST);
+        } else {
+            Toast.makeText(this, "مجوزهای دستگاه‌های نزدیک قبلاً فعال هستند.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == DEVICE_PERMISSION_REQUEST) {
+            boolean allGranted = true;
+            for (int result : grantResults) if (result != PackageManager.PERMISSION_GRANTED) allGranted = false;
+            Toast.makeText(this,
+                allGranted ? "مجوزهای درخواستی فعال شدند." : "بعضی مجوزها رد شدند؛ از تنظیمات برنامه می‌توانی فعالشان کنی.",
+                Toast.LENGTH_LONG).show();
+        }
     }
 
     private void beginNfcScan() {
@@ -82,6 +129,6 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
 
     private class AndroidBridge {
         @JavascriptInterface public void startNfcScan() { runOnUiThread(() -> beginNfcScan()); }
+        @JavascriptInterface public void requestDevicePermissions() { runOnUiThread(() -> requestNearbyDevicePermissions()); }
     }
 }
-// Fresh APK build trigger; Bluetooth implementation is intentionally absent.
