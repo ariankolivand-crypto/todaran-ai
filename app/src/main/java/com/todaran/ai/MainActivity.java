@@ -28,6 +28,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.nio.charset.Charset;
 import java.util.Locale;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity implements NfcAdapter.ReaderCallback {
     private static final String APP_URL = "https://todaran-ai.onrender.com";
@@ -140,20 +142,41 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
 
     private void showBluetoothResults() {
         ArrayList<BluetoothDevice> devices = new ArrayList<>(discoveredDevices.values());
-        if (devices.isEmpty()) { tellPage("دستگاهی پیدا نشد. بلوتوث دستگاه مقصد را روشن و نزدیک گوشی نگه دار؛ بعضی تلویزیون‌ها قابل کشف نیستند."); return; }
+        JSONArray actualResults = new JSONArray();
         ArrayList<String> labels = new ArrayList<>();
-        int suggested = -1;
+        int matched = -1;
         for (int i = 0; i < devices.size(); i++) {
-            BluetoothDevice d = devices.get(i); String name = "دستگاه بلوتوث";
-            try { if (d.getName() != null) name = d.getName(); } catch (SecurityException ignored) {}
-            labels.add(name + (d.getBondState() == BluetoothDevice.BOND_BONDED ? " • جفت‌شده" : ""));
-            if (!pendingBluetoothTarget.isEmpty() && name.toLowerCase(Locale.ROOT).contains(pendingBluetoothTarget.toLowerCase(Locale.ROOT))) suggested = i;
+            BluetoothDevice device = devices.get(i);
+            String name = "نامشخص";
+            String bond = "found";
+            try {
+                String actualName = device.getName();
+                if (actualName != null && !actualName.trim().isEmpty()) name = actualName.trim();
+                if (device.getBondState() == BluetoothDevice.BOND_BONDED) bond = "paired";
+            } catch (SecurityException ignored) {}
+            JSONObject item = new JSONObject();
+            try {
+                item.put("name", name);
+                item.put("bondState", bond);
+                item.put("connectionState", "unknown");
+            } catch (Exception ignored) {}
+            actualResults.put(item);
+            labels.add(name + (bond.equals("paired") ? " • جفت‌شده" : " • فقط پیدا شده"));
+            if (!pendingBluetoothTarget.isEmpty() && name.toLowerCase(Locale.ROOT).contains(pendingBluetoothTarget.toLowerCase(Locale.ROOT))) matched = i;
         }
-        final int matched = suggested;
-        new AlertDialog.Builder(this).setTitle("دستگاه‌های بلوتوث پیدا‌شده")
+        final int matchedIndex = matched;
+        if (webView != null) {
+            webView.evaluateJavascript("if(window.onBluetoothResults){window.onBluetoothResults(" + actualResults.toString() + ")}", null);
+        }
+        if (devices.isEmpty()) {
+            tellPage("اسکن واقعی اندروید تمام شد؛ هیچ دستگاهی پیدا نشد. ممکن است دستگاه مقصد قابل کشف نباشد.");
+            return;
+        }
+        new AlertDialog.Builder(this).setTitle("دستگاه‌های واقعی پیدا‌شده توسط اندروید")
             .setItems(labels.toArray(new String[0]), (dialog, which) -> pairOrOpenDevice(devices.get(which)))
-            .setNegativeButton("بستن", (dialog, which) -> tellPage("انتخاب دستگاه لغو شد.")).show();
-        if (matched >= 0) tellPage("دستگاه موردنظر پیدا شد: " + labels.get(matched) + "؛ آن را از فهرست انتخاب کن.");
+            .setNegativeButton("بستن", (dialog, which) -> tellPage("انتخاب دستگاه لغو شد."))
+            .show();
+        if (matchedIndex >= 0) tellPage("دستگاه موردنظر در اسکن واقعی پیدا شد: " + labels.get(matchedIndex) + "؛ برای جفت‌سازی آن را انتخاب کن.");
     }
 
     private void pairOrOpenDevice(BluetoothDevice device) {
