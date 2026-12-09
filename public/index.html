@@ -340,6 +340,86 @@ body:before{
  .iconbtn:hover,.drawerItem:hover{transform:translateY(-2px)}
 }
 
+
+/* TODARAN ULTRA 3D CONTROLS — layered crystal, physical depth and tactile press */
+:root{
+ --btn-face:linear-gradient(150deg,rgba(255,255,255,.98) 0%,rgba(237,245,255,.88) 38%,rgba(202,222,250,.82) 100%);
+ --btn-edge:rgba(255,255,255,.99);
+ --btn-depth:0 3px 0 rgba(132,158,198,.65),0 7px 0 rgba(122,148,190,.30),0 13px 25px rgba(48,76,125,.20),inset 0 2px 2px #fff,inset 0 -3px 6px rgba(96,126,180,.20);
+ --btn-glow:0 0 0 1px rgba(255,255,255,.75),0 12px 28px rgba(57,119,208,.18);
+}
+button,.drawerItem,.history button{
+ position:relative;isolation:isolate;overflow:hidden;
+ transform:translateY(0);
+ transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease,background .22s ease!important;
+}
+.new,.send,.heroPrompt button,.suggest button,.iconbtn,.drawerClose,.drawerItem,.dialog button,.history button{
+ border:1px solid var(--btn-edge)!important;
+ border-radius:18px!important;
+ background:var(--btn-face)!important;
+ color:#183451!important;
+ box-shadow:var(--btn-depth)!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.9);
+}
+.new,.send,.heroPrompt button{
+ background:linear-gradient(150deg,#8dccff 0%,#3999ff 42%,#0866d8 100%)!important;
+ color:#fff!important;
+ border:1px solid rgba(255,255,255,.98)!important;
+ text-shadow:0 1px 2px rgba(0,40,100,.35);
+ box-shadow:0 4px 0 #0752ad,0 8px 0 rgba(4,61,133,.25),0 15px 30px rgba(0,105,230,.32),inset 0 2px 3px rgba(255,255,255,.88),inset 0 -4px 8px rgba(0,47,130,.26)!important;
+}
+.suggest button{
+ min-height:100px;
+ border-radius:23px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,239,255,.76))!important;
+ box-shadow:0 4px 0 rgba(164,188,222,.78),0 9px 0 rgba(157,181,216,.32),0 18px 34px rgba(48,76,125,.16),inset 0 2px 3px #fff,inset 0 -4px 9px rgba(112,145,195,.18)!important;
+}
+.suggest button b{filter:drop-shadow(0 3px 2px rgba(0,75,160,.22));transform:translateZ(0)}
+.iconbtn,.drawerClose{
+ border-radius:15px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(218,232,252,.82))!important;
+ box-shadow:0 3px 0 rgba(153,177,212,.75),0 7px 0 rgba(145,169,205,.27),0 12px 22px rgba(48,76,125,.14),inset 0 2px 3px #fff!important;
+}
+.drawerItem,.history button{
+ border-radius:15px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(225,237,253,.64))!important;
+ box-shadow:0 2px 0 rgba(163,185,217,.56),0 5px 12px rgba(48,76,125,.09),inset 0 1px 2px #fff!important;
+}
+.drawerItem.active,.drawerItem:hover{
+ background:linear-gradient(145deg,#d9ebff,#b9d8ff)!important;
+ box-shadow:0 3px 0 #8eb6e8,0 9px 20px rgba(0,112,220,.16),inset 0 2px 3px #fff!important;
+}
+button:before,.drawerItem:before,.history button:before{
+ content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:linear-gradient(118deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.38) 17%,transparent 42%,transparent 72%,rgba(255,255,255,.34) 100%);
+ opacity:.9;
+}
+button:after,.drawerItem:after,.history button:after{
+ content:"";position:absolute;left:8%;right:8%;top:2px;height:34%;border-radius:999px;
+ background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,0));
+ pointer-events:none;opacity:.8;
+}
+button:focus-visible,.drawerItem:focus-visible,.history button:focus-visible{
+ outline:3px solid rgba(0,122,255,.45)!important;outline-offset:4px;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .new:hover,.send:hover,.heroPrompt button:hover,.suggest button:hover,.iconbtn:hover,.drawerClose:hover,.drawerItem:hover,.dialog button:hover,.history button:hover{
+  transform:translateY(-3px) scale(1.015);
+  filter:brightness(1.035) saturate(1.08);
+ }
+ .new:hover,.send:hover,.heroPrompt button:hover{
+  box-shadow:0 5px 0 #0752ad,0 11px 0 rgba(4,61,133,.22),0 22px 38px rgba(0,105,230,.38),inset 0 2px 3px #fff!important;
+ }
+}
+.new:active,.send:active,.heroPrompt button:active,.suggest button:active,.iconbtn:active,.drawerClose:active,.drawerItem:active,.dialog button:active,.history button:active{
+ transform:translateY(5px) scale(.975)!important;
+ filter:brightness(.98);
+ box-shadow:0 1px 0 rgba(105,135,180,.65),0 3px 8px rgba(48,76,125,.13),inset 0 3px 7px rgba(65,100,155,.20)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ button,.drawerItem,.history button{transition:none!important}
+}
+
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><div class="logo">✦</div><div><strong>توداران AI</strong><small>INTELLIGENCE STUDIO</small></div></div>
