@@ -46,3 +46,5 @@ jobs:
           files: app/build/outputs/apk/debug/app-debug.apk
           make_latest: true
           fail_on_unmatched_files: true
+
+# Rebuild after adding runtime nearby-device permissions.
