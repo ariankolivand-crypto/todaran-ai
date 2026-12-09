@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><meta name="description" content="توداران AI؛ دستیار هوشمند اختصاصی">
 <title>توداران AI</title>
 <style>
@@ -114,6 +114,75 @@ body{background:radial-gradient(ellipse at 4% 5%,#f3eaff 0,transparent 36%),radi
 .premiumCard p{color:#7d6a45!important}
 .drawerClose{background:#f5eef9!important;color:#5a4568!important}
 @media(max-width:720px){.main{background:#fff!important}.content{background:#fff!important}}
+
+/* iOS-inspired light glass interface */
+:root{color-scheme:light;--bg:#f2f2f7;--panel:rgba(255,255,255,.78);--line:rgba(60,60,67,.12);--muted:#8e8e93;--text:#1c1c1e;--a:#007aff;--b:#5e5ce6}
+*{-webkit-tap-highlight-color:transparent}
+html,body{background:#f2f2f7!important;color:#1c1c1e!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Vazirmatn",system-ui,sans-serif!important}
+body{background:radial-gradient(ellipse at 50% -10%,#fff 0,transparent 58%),#f2f2f7!important}
+button{cursor:pointer;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+button:active{transform:scale(.97)}
+.app{max-width:1120px;padding:14px;gap:14px}
+.side,.main{background:rgba(255,255,255,.82)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:28px!important;box-shadow:0 12px 40px rgba(30,35,55,.07)!important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
+.side{padding:18px}
+.main{overflow:hidden}
+.logo,.orb,.heroCrown{background:linear-gradient(145deg,#8ec5ff,#007aff)!important;color:white!important;border:1px solid #ffffffaa!important;box-shadow:0 8px 26px #007aff30!important}
+.brand strong,.top strong,.welcome h1,.drawerBrand h2,.featureTitle{color:#1c1c1e!important}
+.brand small,.top small,.section,.sidefoot,.sub,.hint,.drawerBrand p,.drawerVersion{color:#8e8e93!important}
+.new,.send,.heroPrompt button{background:linear-gradient(145deg,#1685ff,#0066dc)!important;color:#fff!important;border:0!important;box-shadow:0 5px 16px #007aff30!important}
+.new{border-radius:16px!important}
+.top{border-color:rgba(60,60,67,.10)!important;padding:14px 18px}
+.iconbtn{background:rgba(118,118,128,.10)!important;border:0!important;color:#007aff!important;border-radius:14px!important}
+.content{background:transparent!important;padding:24px}
+.welcome{max-width:720px;margin:3vh auto 0}
+.heroCrown{width:88px;height:88px;border-radius:26px!important;font-size:43px!important}
+.heroTag{color:#007aff!important;font-size:12px;font-weight:700}
+.welcome h1{font-size:clamp(25px,4vw,36px);background:none!important;color:#1c1c1e!important;letter-spacing:-.7px}
+.sub{color:#8e8e93!important}
+.heroPrompt,.inputbox{background:rgba(255,255,255,.9)!important;border:1px solid rgba(60,60,67,.12)!important;border-radius:22px!important;box-shadow:0 8px 24px rgba(30,35,55,.06)!important;backdrop-filter:blur(20px)}
+.heroPrompt input,.inputbox textarea{color:#1c1c1e!important}
+.heroPrompt input::placeholder,.inputbox textarea::placeholder{color:#aeaeb2!important}
+.heroPrompt span,.featureTitle span{color:#007aff!important}
+.featureTitle{font-size:14px;font-weight:700}
+.suggest{gap:12px}
+.suggest button{background:rgba(255,255,255,.88)!important;border:1px solid rgba(60,60,67,.10)!important;border-radius:22px!important;box-shadow:0 5px 18px rgba(30,35,55,.045)!important;padding:16px}
+.suggest button b{color:#007aff!important}
+.suggest button strong{color:#1c1c1e!important}
+.suggest button small{color:#8e8e93!important}
+.suggest button:hover{background:#fff!important;border-color:#9ccaff!important}
+.bubble{background:#fff!important;color:#1c1c1e!important;border:1px solid rgba(60,60,67,.08)!important;border-radius:21px!important;box-shadow:0 3px 12px rgba(30,35,55,.045)!important}
+.user .bubble{background:#e8f2ff!important;border-color:#d5e8ff!important;color:#173b63!important}
+.msg .avatar{background:#e8f2ff!important;color:#007aff!important;border-radius:13px!important}
+.user .avatar{background:#e5f8f2!important;color:#249b76!important}
+.inputbox{padding:9px!important}
+.send{border-radius:16px!important}
+.hint{color:#8e8e93!important}
+.history button,.drawerItem{color:#3a3a3c!important;border-radius:14px!important}
+.history button:hover,.drawerItem:hover{background:#f2f2f7!important}
+.drawerShade{background:rgba(0,0,0,.18)!important;backdrop-filter:blur(8px)}
+.drawer{background:rgba(250,250,252,.94)!important;border-left:1px solid rgba(60,60,67,.10)!important;box-shadow:-15px 0 50px rgba(0,0,0,.12)!important;backdrop-filter:blur(28px) saturate(180%)}
+.drawerLogo{background:linear-gradient(145deg,#8ec5ff,#007aff)!important;color:white!important;border:0!important}
+.drawerItem.active,.drawerItem:hover{background:#e8f2ff!important;color:#007aff!important;box-shadow:none!important}
+.drawerClose{background:#e9e9eb!important;color:#3a3a3c!important;border:0!important;border-radius:50%!important}
+.premiumCard{background:linear-gradient(145deg,#fff8e6,#fff)!important;border:1px solid #f0dfb8!important;border-radius:22px!important}
+.premiumCard strong,.goldCrown{color:#b78318!important}
+.modal{background:rgba(0,0,0,.18)!important;backdrop-filter:blur(8px)}
+.dialog{background:rgba(255,255,255,.96)!important;color:#1c1c1e!important;border:1px solid #fff!important;border-radius:26px!important;box-shadow:0 20px 60px rgba(0,0,0,.14)!important}
+.dialog p{color:#636366!important}
+.dialog button{background:#f2f2f7!important;color:#007aff!important;border-radius:14px!important}
+@media(max-width:720px){
+ body{background:#f2f2f7!important}
+ .app{height:100dvh;min-height:100dvh;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);gap:8px}
+ .main{border-radius:24px!important}
+ .top{padding:12px 13px}
+ .content{padding:18px 13px}
+ .welcome{margin-top:4vh}
+ .heroCrown{width:76px;height:76px;border-radius:23px!important;font-size:38px!important}
+ .suggest{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .suggest button{min-height:98px;padding:12px 9px;border-radius:18px!important}
+ .heroPrompt{margin:20px auto 23px}
+ .drawer{padding:calc(env(safe-area-inset-top) + 18px) 17px calc(env(safe-area-inset-bottom) + 15px)}
+}
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><div class="logo">✦</div><div><strong>توداران AI</strong><small>INTELLIGENCE STUDIO</small></div></div>
