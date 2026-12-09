@@ -7,62 +7,110 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3000;
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const MODEL = process.env.VEXA_MODEL || "vexa";
+const VEXA_URL = "https://vexa-ai.pages.dev/chat";
+const SYSTEM_PROMPT = "تو توداران AI هستی؛ یک دستیار فارسی‌زبان دقیق، مودب، مفید و شفاف. پاسخ را متناسب با زبان کاربر بده. اگر چیزی را نمی‌دانی، صادقانه بگو. اطلاعات شخصی یا رمزهای محرمانه را درخواست نکن.";
 
 app.disable("x-powered-by");
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "1mb" }));
-app.use("/api/", rateLimit({ windowMs: 60_000, limit: 25, standardHeaders: "draft-7", legacyHeaders: false }));
+app.use("/api/", rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: "draft-7", legacyHeaders: false }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, app: "Todaran AI", model: MODEL, aiConfigured: Boolean(process.env.GEMINI_API_KEY) });
+  res.json({
+    ok: true,
+    app: "Todaran AI",
+    provider: "Vexa AI",
+    model: MODEL,
+    aiConfigured: true,
+    apiKeyRequired: false,
+    note: "External provider; upstream availability and per-IP limits apply."
+  });
 });
+
+function parseSseLine(line, state) {
+  if (!line.startsWith("data:")) return;
+  const payload = line.slice(5).trim();
+  if (!payload || payload === "[DONE]") return;
+  let event;
+  try {
+    event = JSON.parse(payload);
+  } catch {
+    return;
+  }
+  if (event.error) {
+    throw new Error(event.error.message || "سرویس هوش مصنوعی خطا برگرداند.");
+  }
+  const chunk = event.choices?.[0]?.delta?.content;
+  if (typeof chunk === "string") state.answer += chunk;
+}
 
 app.post("/api/chat", async (req, res) => {
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) return res.status(503).json({ error: "کلید Gemini هنوز در تنظیمات سرور ثبت نشده است." });
-
-    const messages = req.body?.messages;
-    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 30) {
+    const incoming = req.body?.messages;
+    if (!Array.isArray(incoming) || incoming.length === 0 || incoming.length > 30) {
       return res.status(400).json({ error: "ساختار گفتگو معتبر نیست." });
     }
 
-    const contents = messages.map((m) => {
-      if (!m || !["user", "model"].includes(m.role) || typeof m.text !== "string") {
-        throw new Error("پیام نامعتبر است.");
+    const messages = [{ role: "system", content: SYSTEM_PROMPT }];
+    for (const message of incoming) {
+      if (!message || !["user", "model", "assistant"].includes(message.role) || typeof message.text !== "string" || !message.text.trim()) {
+        return res.status(400).json({ error: "یکی از پیام‌های گفتگو معتبر نیست." });
       }
-      return { role: m.role, parts: [{ text: m.text.slice(0, 12000) }] };
+      messages.push({
+        role: message.role === "model" ? "assistant" : message.role,
+        content: message.text.slice(0, 12000)
+      });
+    }
+    if (!messages.some(message => message.role === "user")) {
+      return res.status(400).json({ error: "حداقل یک پیام کاربر لازم است." });
+    }
+
+    const upstream = await fetch(VEXA_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
+      body: JSON.stringify({ model: MODEL, messages }),
+      signal: AbortSignal.timeout(60000)
     });
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: "تو توداران AI هستی؛ یک دستیار فارسی‌زبان دقیق، مودب، مفید و شفاف. پاسخ را متناسب با زبان کاربر بده. اگر چیزی را نمی‌دانی، صادقانه بگو. اطلاعات شخصی و کلیدهای محرمانه را درخواست نکن." }]
-          },
-          contents,
-          generationConfig: { temperature: 0.7, maxOutputTokens: 2048 }
-        }),
-        signal: AbortSignal.timeout(45000)
+    if (!upstream.ok) {
+      const detail = await upstream.text().catch(() => "");
+      console.error("Vexa upstream HTTP error:", upstream.status, detail.slice(0, 300));
+      if (upstream.status === 429) {
+        return res.status(429).json({ error: "سهمیه رایگان این سرویس موقتاً پر شده؛ کمی بعد دوباره امتحان کن." });
       }
-    );
-
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      console.error("Gemini API error:", response.status, data?.error?.status || "UNKNOWN");
-      return res.status(502).json({ error: "ارتباط با موتور هوش مصنوعی ناموفق بود. تنظیمات مدل و کلید API را بررسی کن." });
+      return res.status(502).json({ error: "سرویس هوش مصنوعی فعلاً پاسخ‌گو نیست. کمی بعد دوباره تلاش کن." });
     }
-    const answer = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim();
-    if (!answer) return res.status(502).json({ error: "پاسخ معتبری از موتور هوش مصنوعی دریافت نشد." });
-    res.json({ answer, model: MODEL });
+    if (!upstream.body) {
+      return res.status(502).json({ error: "پاسخ جریانی از سرویس دریافت نشد." });
+    }
+
+    const reader = upstream.body.getReader();
+    const decoder = new TextDecoder();
+    const state = { answer: "" };
+    let buffer = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || "";
+      for (const line of lines) parseSseLine(line, state);
+      if (done) break;
+    }
+    if (buffer.trim()) parseSseLine(buffer, state);
+
+    const answer = state.answer.trim();
+    if (!answer) {
+      return res.status(502).json({ error: "پاسخ خالی از سرویس دریافت شد؛ ممکن است مدل موقتاً در دسترس نباشد." });
+    }
+    return res.json({ answer, model: MODEL, provider: "Vexa AI" });
   } catch (error) {
     console.error("Chat error:", error.message);
-    res.status(500).json({ error: error.name === "TimeoutError" ? "زمان پاسخ‌گویی تمام شد؛ دوباره تلاش کن." : "در پردازش پیام خطایی رخ داد." });
+    const timeout = error.name === "TimeoutError" || error.name === "AbortError";
+    return res.status(timeout ? 504 : 502).json({
+      error: timeout ? "زمان پاسخ‌گویی تمام شد؛ دوباره تلاش کن." : "در ارتباط با موتور هوش مصنوعی خطایی رخ داد."
+    });
   }
 });
 
