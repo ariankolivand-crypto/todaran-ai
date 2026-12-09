@@ -250,7 +250,7 @@ function addBubble(role,text,scroll=true){const row=document.createElement("div"
 function syncChat(){const title=(current.find(m=>m.role==="user")?.text||"گفتگوی جدید").slice(0,34);const found=chats.findIndex(c=>c.id===window.chatId);const item={id:window.chatId||String(Date.now()),title,messages:current};if(found>=0)chats[found]=item;else chats.unshift(item);window.chatId=item.id;save()}
 async function send(text){if(!text.trim())return;$("#welcome").style.display="none";current.push({role:"user",text});addBubble("user",text);promptEl.value="";promptEl.style.height="44px";syncChat();
 const asksBluetooth=/(بلوتوث|bluetooth)/i.test(text);
-const asksScan=/(اسکن|جست.?وجو|پیدا\s*کن|دستگاه.?های\s*(?:اطراف|بلوتوث)|لیست\s*دستگاه)/i.test(text);
+const asksScan=/(اسکن|جست.?وجو|پیدا\s*کن|دستگاه.?های\s*(?:اطراف|بلوتوث)|لیست\s*دستگاه|scan|search|find|discover|nearby\s+devices|list\s+devices)/i.test(text);
 const connectMatch=text.match(/(?:به|با)\s*(?:بلوتوث\s*)?(.+?)\s*(?:وصل\s*شو|اتصال\s*بزن|وصل\s*کن|pair|connect)/i);
 if(asksBluetooth&&(asksScan||connectMatch)){
   if(window.AndroidBridge&&AndroidBridge.startBluetoothScan){
