@@ -197,7 +197,7 @@ if(uniqueApps.length>1){
 const requestedName=s.replace(/^(برو به|برو|باز کن|بازکردن|اجرا کن|برنامه)\\s*/,'').trim().slice(0,60);
 if(requestedName && confirm('برای پیدا کردن نام «'+requestedName+'» فقط همین عبارت به سرور توداران ارسال شود؟ فهرست برنامه‌های نصب‌شده یا اطلاعات گوشی ارسال نمی‌شود.')){
   try{
-    const response=await fetch('/api/app-lookup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:requestedName})});
+    const response=await fetch('https://todaran-ai-gklq.onrender.com/api/app-lookup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:requestedName})});
     const result=await response.json();
     if(response.ok && result.found && result.packageName){
       if(installedApps.some(a=>a.packageName===result.packageName)){openIntent(result.packageName);return;}
