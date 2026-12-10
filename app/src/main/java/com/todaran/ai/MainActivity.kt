@@ -415,15 +415,15 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
     }
 
     inner class TodaranAndroidBridge {
-        @JavascriptInterface fun callContactByNameWithConfirmation(name: String) { runOnUiThread { findContactAndConfirm(name) } }
-        @JavascriptInterface fun callNumberWithConfirmation(number: String) { runOnUiThread { confirmCallNumber(number) } }
-        @JavascriptInterface fun sendSmsWithConfirmation(number: String, body: String) { runOnUiThread { confirmSms(number, body) } }
-        @JavascriptInterface fun scanBluetoothDevices() { runOnUiThread { scanBluetoothDevices() } }
-        @JavascriptInterface fun scanWifiNetworks() { runOnUiThread { scanWifiNetworks() } }
-        @JavascriptInterface fun startNfcScan() { runOnUiThread { startNfcScan() } }
-        @JavascriptInterface fun openWifiPanel() { runOnUiThread { openWifiPanel() } }
-        @JavascriptInterface fun openNfcSettings() { runOnUiThread { openNfcSettings() } }
-        @JavascriptInterface fun requestRequiredPermissions() { runOnUiThread { requestAllOptionalPermissions() } }
+        @JavascriptInterface fun callContactByNameWithConfirmation(name: String) { runOnUiThread { this@MainActivity.findContactAndConfirm(name) } }
+        @JavascriptInterface fun callNumberWithConfirmation(number: String) { runOnUiThread { this@MainActivity.confirmCallNumber(number) } }
+        @JavascriptInterface fun sendSmsWithConfirmation(number: String, body: String) { runOnUiThread { this@MainActivity.confirmSms(number, body) } }
+        @JavascriptInterface fun scanBluetoothDevices() { this@MainActivity.runOnUiThread { this@MainActivity.scanBluetoothDevices() } }
+        @JavascriptInterface fun scanWifiNetworks() { this@MainActivity.runOnUiThread { this@MainActivity.scanWifiNetworks() } }
+        @JavascriptInterface fun startNfcScan() { this@MainActivity.runOnUiThread { this@MainActivity.startNfcScan() } }
+        @JavascriptInterface fun openWifiPanel() { this@MainActivity.runOnUiThread { this@MainActivity.openWifiPanel() } }
+        @JavascriptInterface fun openNfcSettings() { this@MainActivity.runOnUiThread { this@MainActivity.openNfcSettings() } }
+        @JavascriptInterface fun requestRequiredPermissions() { this@MainActivity.runOnUiThread { this@MainActivity.requestAllOptionalPermissions() } }
     }
     companion object { private const val PERMISSION_REQUEST = 5201 }
 }
