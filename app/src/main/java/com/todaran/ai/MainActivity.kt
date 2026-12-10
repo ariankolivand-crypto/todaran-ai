@@ -115,12 +115,30 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
         runOnUiThread { Toast.makeText(this, message, Toast.LENGTH_LONG).show() }
     }
 
+    private fun getLaunchableApps(): List<Pair<String, String>> {
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        return try {
+            packageManager.queryIntentActivities(intent, 0)
+                .mapNotNull { info ->
+                    val pkg = info.activityInfo?.packageName ?: return@mapNotNull null
+                    val label = info.loadLabel(packageManager)?.toString()?.trim().orEmpty()
+                    if (label.isBlank()) null else pkg to label
+                }
+                .distinctBy { it.first }
+                .sortedBy { it.second.lowercase(Locale.ROOT) }
+        } catch (_: Exception) { emptyList() }
+    }
+
+    private fun installedAppsJson(): String {
+        val array = JSONArray()
+        getLaunchableApps().forEach { (pkg, label) ->
+            array.put(JSONObject().put("packageName", pkg).put("label", label))
+        }
+        return array.toString()
+    }
+
     private fun launchInstalledApp(packageName: String): Boolean {
-        val allowed = setOf(
-            "org.telegram.messenger", "com.whatsapp", "com.google.android.youtube",
-            "com.android.chrome", "com.instagram.android", "com.google.android.apps.maps"
-        )
-        if (packageName !in allowed) return false
+        if (getLaunchableApps().none { it.first == packageName }) return false
         return try {
             val launch = packageManager.getLaunchIntentForPackage(packageName) ?: return false
             launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -429,6 +447,9 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
     }
 
     inner class TodaranAndroidBridge {
+        @JavascriptInterface fun getInstalledApps(): String {
+            return this@MainActivity.installedAppsJson()
+        }
         @JavascriptInterface fun openInstalledApp(packageName: String): Boolean {
             return this@MainActivity.launchInstalledApp(packageName)
         }
