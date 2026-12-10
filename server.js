@@ -47,6 +47,32 @@ function parseSseLine(line, state) {
   if (typeof chunk === "string") state.answer += chunk;
 }
 
+
+// Public app-name lookup. Only the single name typed by the user is accepted;
+// installed-app inventories and device identifiers are never collected.
+const APP_LOOKUP = new Map([
+  ["روبیکا", "app.rbmain.a"], ["rubika", "app.rbmain.a"],
+  ["تلگرام", "org.telegram.messenger"], ["telegram", "org.telegram.messenger"],
+  ["واتساپ", "com.whatsapp"], ["whatsapp", "com.whatsapp"],
+  ["اینستاگرام", "com.instagram.android"], ["instagram", "com.instagram.android"],
+  ["یوتیوب", "com.google.android.youtube"], ["youtube", "com.google.android.youtube"],
+  ["گوگل کروم", "com.android.chrome"], ["chrome", "com.android.chrome"],
+  ["گوگل", "com.google.android.googlequicksearchbox"], ["google", "com.google.android.googlequicksearchbox"],
+  ["تلفن", "com.google.android.dialer"], ["phone", "com.google.android.dialer"]
+]);
+function normalizeAppQuery(value) {
+  return String(value || "").toLowerCase().replace(/[ي]/g, "ی").replace(/[ك]/g, "ک")
+    .replace(/[\u200c\s]+/g, " ").trim().slice(0, 60);
+}
+app.post("/api/app-lookup", (req, res) => {
+  const query = normalizeAppQuery(req.body?.query);
+  if (!query || !/^[\p{L}\p{N} ._-]+$/u.test(query)) {
+    return res.status(400).json({ error: "نام برنامه معتبر نیست." });
+  }
+  const packageName = APP_LOOKUP.get(query);
+  return res.json({ found: Boolean(packageName), packageName: packageName || null });
+});
+
 app.post("/api/chat", async (req, res) => {
   try {
     const incoming = req.body?.messages;
