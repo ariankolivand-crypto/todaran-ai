@@ -70,9 +70,9 @@ function nativeCall(method, ...args){
 }
 function digitsOnly(v){return (v||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[^+0-9]/g,'');}
 // پیامک: در APK بومی، کادر تأیید داخل اپ نمایش داده و سپس ACTION_SENDTO/SMS با تأیید کاربر اجرا می‌شود.
-let m=s.match(/به\s*([+0-9۰-۹٠-٩][+0-9۰-۹٠-٩\s-]{5,})\s*پیام بده\s*(.*)$/);
+let m=s.match(/به\s*(?:شماره\s*)?([+0-9۰-۹٠-٩][+0-9۰-۹٠-٩\s-]{5,})\s*پیام بده\s*(.*)$/);
 if(m){
-  const num=digitsOnly(m[1]), body=(m[2]||'').trim();
+  const num=digitsOnly(m[1]), body=(m[2]||'').replace(/\s*\(با\s*تأیید(?:\s*نهایی)?\)\s*$/,'').trim();
   if(!num){log('شماره معتبر نیست؛ پیامکی ارسال نشد.');return;}
   if(native && typeof native.sendSmsWithConfirmation==='function'){
     native.sendSmsWithConfirmation(num,body);
