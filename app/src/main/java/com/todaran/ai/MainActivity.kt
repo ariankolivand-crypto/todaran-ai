@@ -45,6 +45,7 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
     private var bleScanning = false
     private val bleResults = linkedMapOf<String, String>()
     private var wifiReceiverRegistered = false
+    @Volatile private var launchableAppsCache: List<Pair<String, String>>? = null
 
     private val wifiReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -131,14 +132,20 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
 
     private fun installedAppsJson(): String {
         val array = JSONArray()
-        getLaunchableApps().forEach { (pkg, label) ->
+        val apps = launchableAppsCache ?: synchronized(this) {
+            launchableAppsCache ?: getLaunchableApps().also { launchableAppsCache = it }
+        }
+        apps.forEach { (pkg, label) ->
             array.put(JSONObject().put("packageName", pkg).put("label", label))
         }
         return array.toString()
     }
 
     private fun launchInstalledApp(packageName: String): Boolean {
-        if (getLaunchableApps().none { it.first == packageName }) return false
+        val apps = launchableAppsCache ?: synchronized(this) {
+            launchableAppsCache ?: getLaunchableApps().also { launchableAppsCache = it }
+        }
+        if (apps.none { it.first == packageName }) return false
         return try {
             val launch = packageManager.getLaunchIntentForPackage(packageName) ?: return false
             launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
