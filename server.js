@@ -64,7 +64,14 @@ function normalizeAppQuery(value) {
   return String(value || "").toLowerCase().replace(/[ي]/g, "ی").replace(/[ك]/g, "ک")
     .replace(/[\u200c\s]+/g, " ").trim().slice(0, 60);
 }
+app.options("/api/app-lookup", (_req, res) => {
+  res.set("Access-Control-Allow-Origin", "*");
+  res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.set("Access-Control-Allow-Headers", "Content-Type");
+  return res.sendStatus(204);
+});
 app.post("/api/app-lookup", (req, res) => {
+  res.set("Access-Control-Allow-Origin", "*");
   const query = normalizeAppQuery(req.body?.query);
   if (!query || !/^[\p{L}\p{N} ._-]+$/u.test(query)) {
     return res.status(400).json({ error: "نام برنامه معتبر نیست." });
