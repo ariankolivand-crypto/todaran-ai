@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef7ff">
+<title>Todaran AI</title>
+<style>
+:root{color-scheme:light;--ink:#123b61;--muted:#527797;--blue:#1689e8;--cyan:#68d7ff;--glass:rgba(255,255,255,.48);--edge:rgba(255,255,255,.92);--shadow:rgba(37,115,180,.20)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:18px 14px 40px;background:radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.98),transparent 30%),radial-gradient(ellipse at 92% 18%,#9ee3ff 0,transparent 35%),radial-gradient(ellipse at 10% 88%,#b5d9ff 0,transparent 38%),linear-gradient(145deg,#eaf8ff,#cceaff 48%,#f6fbff);background-attachment:fixed;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+body:before{width:240px;height:240px;right:-90px;top:35%;background:radial-gradient(circle,rgba(74,188,255,.24),transparent 70%)}
+body:after{width:300px;height:300px;left:-130px;bottom:2%;background:radial-gradient(circle,rgba(255,255,255,.7),transparent 70%)}
+.wrap{max-width:760px;margin:auto}
+.top{text-align:center;padding:24px 12px 20px;position:relative}
+.crown{font-size:38px;color:#188fe8;text-shadow:0 5px 20px #75caff,0 0 34px #fff}
+.brand{font-weight:1000;letter-spacing:2px;font-size:clamp(28px,7vw,39px);color:#164d7b;text-shadow:0 3px 0 #fff,0 9px 24px rgba(34,123,190,.18)}
+.brand b{color:#078ee8;text-shadow:0 2px 0 #fff,0 0 20px #8bdcff}
+.sub{color:#477391;font-size:13px;margin-top:7px}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.34));border:1px solid rgba(255,255,255,.92);border-radius:28px;padding:17px;margin:14px 0;backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%);box-shadow:0 2px 2px rgba(255,255,255,.9) inset,0 -1px 1px rgba(67,148,207,.12) inset,0 18px 42px var(--shadow),0 5px 12px rgba(255,255,255,.35)}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);pointer-events:none}
+.label{font-size:14px;color:#1478bd;margin-bottom:12px;font-weight:850;letter-spacing:.1px}
+.inputrow{display:flex;gap:9px;align-items:stretch}
+input{min-width:0;flex:1;background:rgba(255,255,255,.72);border:1px solid rgba(89,166,218,.35);border-radius:18px;color:#153b5c;padding:14px 15px;font:inherit;outline:none;box-shadow:inset 0 2px 8px rgba(38,119,178,.08),0 1px 0 #fff}
+input:focus{border-color:#39a9ef;box-shadow:0 0 0 4px rgba(55,166,237,.13),inset 0 2px 8px rgba(38,119,178,.08)}
+button,.action{position:relative;border:1px solid rgba(255,255,255,.75);border-radius:17px;padding:12px 16px;color:#fff;font:750 14px system-ui;background:linear-gradient(150deg,#68d5ff 0%,#238fe7 45%,#1265c3 100%);cursor:pointer;box-shadow:0 3px 0 #0c5ba9,0 7px 0 rgba(12,91,169,.18),0 12px 22px rgba(21,115,190,.25),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 7px rgba(0,55,120,.18);text-shadow:0 1px 2px rgba(0,49,100,.25);transform:translateY(0);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:before{content:"";position:absolute;left:12%;right:12%;top:2px;height:38%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,0));pointer-events:none}
+button:hover{filter:brightness(1.06) saturate(1.08);transform:translateY(-2px);box-shadow:0 5px 0 #0c5ba9,0 10px 0 rgba(12,91,169,.15),0 18px 26px rgba(21,115,190,.28),inset 0 1px 0 #fff}
+button:active{transform:translateY(5px) scale(.985);box-shadow:0 1px 0 #0c5ba9,0 3px 8px rgba(21,115,190,.2),inset 0 2px 6px rgba(0,55,120,.2)}
+.secondary{background:linear-gradient(150deg,#fff,#ccecff 55%,#9bdcff);border:1px solid #fff;color:#12629b;text-shadow:none;box-shadow:0 3px 0 #79bce5,0 8px 18px rgba(53,139,195,.18),inset 0 1px 0 #fff}
+.secondary:active{box-shadow:0 1px 0 #79bce5,0 3px 8px rgba(53,139,195,.15)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.tile{min-height:104px;padding:13px 8px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(218,242,255,.74));border:1px solid rgba(255,255,255,.98);border-radius:23px;color:#1b5b87;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;font-size:12px;box-shadow:0 4px 0 #acd7f0,0 8px 0 rgba(78,155,205,.12),0 13px 22px rgba(41,117,171,.15),inset 0 1px 0 #fff,inset 0 -4px 10px rgba(88,168,218,.12);text-shadow:0 1px #fff}
+.tile span{font-size:27px;filter:drop-shadow(0 4px 5px rgba(30,119,183,.2))}
+.tile:hover{transform:translateY(-3px);box-shadow:0 7px 0 #acd7f0,0 12px 0 rgba(78,155,205,.1),0 18px 26px rgba(41,117,171,.19),inset 0 1px 0 #fff}
+.tile:active{transform:translateY(5px) scale(.98);box-shadow:0 1px 0 #acd7f0,0 4px 9px rgba(41,117,171,.12),inset 0 3px 8px rgba(88,168,218,.15)}
+.log{white-space:pre-wrap;line-height:1.9;font-size:13px;color:#234e70;min-height:86px}
+.status{display:inline-block;width:9px;height:9px;border-radius:50%;background:#20c98b;margin-left:7px;box-shadow:0 0 0 4px rgba(32,201,139,.12),0 0 12px rgba(32,201,139,.65)}
+.note{font-size:12px;color:var(--muted);line-height:1.95}
+.devices{display:grid;gap:8px;margin-top:10px}
+.device{padding:12px;border:1px solid rgba(255,255,255,.95);border-radius:16px;background:rgba(239,249,255,.75);color:#244866;font-size:12px;word-break:break-word;box-shadow:0 5px 15px rgba(40,120,175,.08)}
+.foot{text-align:center;color:#6488a4;font-size:11px;margin:22px 0}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.95);border-radius:99px;padding:6px 11px;color:#286da7;font-size:11px;margin:4px;background:rgba(255,255,255,.48);box-shadow:0 4px 12px rgba(52,133,187,.09),inset 0 1px 0 #fff}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.inputrow{flex-wrap:wrap}.inputrow input{flex-basis:100%}.inputrow button{flex:1}.card{padding:15px;border-radius:24px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:rise .55s both}.card:nth-of-type(2){animation-delay:.06s}.card:nth-of-type(3){animation-delay:.12s}.card:nth-of-type(4){animation-delay:.18s}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="crown">♛</div><div class="brand">TODARAN <b>AI</b></div><div class="sub">دستیار فرمان صوتی • آماده اتصال به قابلیت‌های بومی اندروید</div><div style="margin-top:10px"><span class="pill">LIQUID GLASS UI</span><span class="pill">8D TOUCH CONTROLS</span></div></header>
+<section class="card"><div class="label">فرمان خود را بنویس یا صحبت کن</div><div class="inputrow"><input id="cmd" placeholder="مثلاً: برو برنامه تلگرام" autocomplete="off"><button id="run">اجرا</button><button class="secondary" id="voice">🎙</button></div><p class="note">فرمان‌ها فقط در محدوده‌ای اجرا می‌شوند که مرورگر و اندروید اجازه دهند. هرجا نیاز به تأیید سیستم باشد، پنجره رسمی اندروید نمایش داده می‌شود.</p></section>
+<section class="card"><div class="label">وضعیت اتصال اندروید</div><div class="note" id="nativeStatus">حالت مرورگر: پل بومی اندروید شناسایی نشد. تماس و پیامک مستقیم فقط پس از تبدیل به APK و پیاده‌سازی رابط TodaranAndroid فعال می‌شوند.</div></section>
+<section class="card"><div class="label">دسترسی‌ها و ابزارها</div><div class="grid">
+<button class="tile" id="perm"><span>🔐</span>درخواست دسترسی‌ها</button><button class="tile" id="ble"><span>ᛒ</span>اسکن بلوتوث</button><button class="tile" id="wifi"><span>📶</span>تنظیمات وای‌فای</button><button class="tile" id="wifiScan"><span>⌁</span>اسکن شبکه‌های وای‌فای</button><button class="tile" id="nfc"><span>▣</span>تنظیمات NFC</button><button class="tile" id="nfcScan"><span>◉</span>خواندن تگ NFC</button><button class="tile" id="camera"><span>📷</span>بازکردن دوربین</button><button class="tile" id="settings"><span>⚙️</span>تنظیمات گوشی</button>
+</div><div id="devices" class="devices"></div></section>
+<section class="card"><div class="label"><span class="status"></span>گزارش اجرای فرمان</div><div id="log" class="log">توداران آماده است. یک فرمان وارد کن.</div></section>
+<section class="card"><div class="label">نمونه فرمان‌های پشتیبانی‌شده</div><div class="note">• برو برنامه تلگرام / واتساپ / یوتیوب<br>• به شماره 09xxxxxxxxx پیام بده سلام (با تأیید نهایی)<br>• به شماره 09xxxxxxxxx زنگ بزن<br>• به Dad زنگ بزن (در APK با جست‌وجوی مخاطبین و تأیید تماس)<br>• دستگاه‌های بلوتوث اطراف را پیدا کن<br>• تنظیمات وای‌فای را باز کن<br>• تنظیمات NFC را باز کن<br>• دوربین را باز کن<br>• تنظیمات گوشی را باز کن</div></section>
+<div class="foot">Todaran AI • اجرای تماس/پیامک مستقیم نیازمند پل بومی APK و مجوزهای اندروید است.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);const log=m=>$('log').textContent=m;const norm=s=>(s||'').toLowerCase().replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').trim();
+function openIntent(pkg,scheme){const url=scheme||`intent://launch/#Intent;scheme=android-app;package=${pkg};end`;location.href=url;log('درخواست بازکردن برنامه ارسال شد: '+pkg+'\nاگر برنامه نصب باشد، اندروید باید آن را باز کند؛ نتیجه به سیستم گوشی بستگی دارد.');}
+function openSettings(kind){if(kind==='wifi' && window.TodaranAndroid && typeof window.TodaranAndroid.openWifiPanel==='function'){window.TodaranAndroid.openWifiPanel();log('پنل رسمی وای‌فای اندروید درخواست شد.');return}if(kind==='nfc' && window.TodaranAndroid && typeof window.TodaranAndroid.openNfcSettings==='function'){window.TodaranAndroid.openNfcSettings();log('تنظیمات NFC درخواست شد.');return}const urls={wifi:'intent:#Intent;action=android.settings.WIFI_SETTINGS;end',nfc:'intent:#Intent;action=android.settings.NFC_SETTINGS;end',settings:'intent:#Intent;action=android.settings.SETTINGS;end',camera:'intent:#Intent;action=android.media.action.IMAGE_CAPTURE;end'};location.href=urls[kind];log('درخواست بازکردن بخش مربوط به اندروید ارسال شد. اگر مرورگر اجازه ندهد، از منوی تنظیمات گوشی آن را باز کن.');}
+async function scanBLE(){if(window.TodaranAndroid && typeof window.TodaranAndroid.scanBluetoothDevices==='function'){window.TodaranAndroid.scanBluetoothDevices();log('اسکن بومی بلوتوث درخواست شد؛ نتیجه باید از لایه APK نمایش داده شود.');return}if(!navigator.bluetooth){log('این مرورگر Web Bluetooth را پشتیبانی نمی‌کند یا صفحه در بستر امن (HTTPS) باز نشده است. در Chrome اندروید و از یک سایت HTTPS امتحان کن.');return}try{log('پنجره انتخاب دستگاه بلوتوث باز می‌شود. فقط دستگاه‌هایی نمایش داده می‌شوند که با فیلترهای مرورگر سازگار باشند.');const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[]});$('devices').innerHTML='';const el=document.createElement('div');el.className='device';el.textContent='دستگاه انتخاب‌شده: '+(d.name||'بدون نام')+'\nشناسه: '+d.id; $('devices').appendChild(el);log('دستگاه از طریق انتخاب کاربر شناسایی شد. این به معنی اتصال یا جفت‌سازی نیست.');}catch(e){log('اسکن/انتخاب انجام نشد: '+(e.message||e.name)+'\nممکن است مجوز رد شده باشد، دستگاهی قابل نمایش نباشد یا مرورگر از این قابلیت پشتیبانی نکند.');}}
+async function permissions(){if(window.TodaranAndroid && typeof window.TodaranAndroid.requestRequiredPermissions==='function'){window.TodaranAndroid.requestRequiredPermissions();log('درخواست مجوزهای ضروری به اندروید ارسال شد. فقط مجوزهای لازم را تأیید کن.');return;}let lines=[];if(navigator.permissions){for(const p of ['microphone','camera']){try{const r=await navigator.permissions.query({name:p});lines.push(p+': '+r.state)}catch(_){lines.push(p+': وضعیت از این مرورگر قابل پرس‌وجو نیست')}}}else lines.push('مرورگر API بررسی مجوزها را ارائه نمی‌کند.');lines.push('بلوتوث: مجوز فقط هنگام انتخاب دستگاه توسط کاربر درخواست می‌شود.');log(lines.join('\n'));}
+function voice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){log('تشخیص گفتار در این مرورگر در دسترس نیست. از Chrome به‌روز استفاده کن یا فرمان را تایپ کن.');return}const r=new SR();r.lang='fa-IR';r.interimResults=false;r.onstart=()=>log('در حال شنیدن…');r.onerror=e=>log('خطای میکروفون/تشخیص صدا: '+e.error);r.onresult=e=>{$('cmd').value=e.results[0][0].transcript;run()};r.start();}
+async function run(){const s=norm($('cmd').value);if(!s){log('اول یک فرمان بنویس.');return}
+// اتصال امن به پل بومی اندروید؛ در مرورگر عادی وجود ندارد.
+const native = window.TodaranAndroid || window.Android || null;
+function nativeCall(method, ...args){
+  if(native && typeof native[method] === 'function') return native[method](...args);
+  return undefined;
+}
+function digitsOnly(v){return (v||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[^+0-9]/g,'');}
+// پیامک: در APK بومی، کادر تأیید داخل اپ نمایش داده و سپس ACTION_SENDTO/SMS با تأیید کاربر اجرا می‌شود.
+let m=s.match(/به\s*([+0-9۰-۹٠-٩][+0-9۰-۹٠-٩\s-]{5,})\s*پیام بده\s*(.*)$/);
+if(m){
+  const num=digitsOnly(m[1]), body=(m[2]||'').trim();
+  if(!num){log('شماره معتبر نیست؛ پیامکی ارسال نشد.');return;}
+  if(native && typeof native.sendSmsWithConfirmation==='function'){
+    native.sendSmsWithConfirmation(num,body);
+    log('درخواست پیامک به APK ارسال شد؛ پنجره تأیید اندروید/برنامه باید نمایش داده شود.');
+  }else{
+    location.href='sms:'+encodeURIComponent(num)+'?body='+encodeURIComponent(body);
+    log('نسخه HTML فقط برنامه پیامک را با متن آماده باز می‌کند؛ ارسال خودکار در HTML ممکن نیست.');
+  }
+  return;
+}
+// تماس با نام ذخیره‌شده: جست‌وجو در مخاطبین باید در لایه بومی با READ_CONTACTS انجام شود.
+m=s.match(/^(?:به\s+)?(.+?)\s+(?:زنگ بزن|تماس بگیر)$/);
+if(m && !/[0-9۰-۹٠-٩]/.test(m[1]) && !/^(?:من|شماره|این شماره)$/.test(m[1])){
+  const wanted=norm(m[1]).replace(/^(?:به|با)\s+/,'').trim();
+  if(native && typeof native.callContactByNameWithConfirmation==='function'){
+    native.callContactByNameWithConfirmation(wanted);
+    log('درخواست پیدا کردن مخاطب «'+wanted+'» به APK ارسال شد؛ پس از نمایش نام و شماره، تأیید تماس لازم است.');
+  }else if('contacts' in navigator && navigator.contacts.select){
+    try{
+      log('مخاطب را از فهرست انتخاب کن.');
+      const picked=await navigator.contacts.select(['name','tel'],{multiple:false});
+      if(!picked.length){log('مخاطبی انتخاب نشد.');return;}
+      const c=picked[0], names=c.name||[], tels=c.tel||[];
+      const chosen=names.find(n=>norm(n).includes(wanted)||wanted.includes(norm(n)));
+      if(!chosen||!tels.length){log('تطبیق دقیق مخاطب یا شماره ممکن نشد؛ تماسی برقرار نشد.');return;}
+      const tel=tels[0];
+      if(confirm('تماس با '+chosen+'\nشماره: '+tel+'\nتماس برقرار شود؟')) location.href='tel:'+encodeURIComponent(tel);
+      else log('تماس لغو شد.');
+    }catch(e){log('انتخاب مخاطب انجام نشد: '+(e.message||e.name));}
+  }else log('برای جست‌وجوی خودکار مخاطب و تماس مستقیم، نسخه APK بومی لازم است؛ هیچ تماسی برقرار نشد.');
+  return;
+}
+// تماس با شماره: در APK، شماره و نام مقصد نمایش داده شده و پس از تأیید اقدام می‌شود.
+m=s.match(/به\s*([+0-9۰-۹٠-٩][+0-9۰-۹٠-٩\s-]{5,})\s*(?:زنگ بزن|تماس بگیر)/);
+if(m){
+  const num=digitsOnly(m[1]);
+  if(native && typeof native.callNumberWithConfirmation==='function'){
+    native.callNumberWithConfirmation(num);
+    log('درخواست تماس به APK ارسال شد؛ تأیید نهایی لازم است.');
+  }else if(confirm('با شماره '+num+' تماس گرفته شود؟')) location.href='tel:'+encodeURIComponent(num);
+  else log('تماس لغو شد.');
+  return;
+}
+if(/بلوتوث|bluetooth/.test(s)&&/(پیدا|اسکن|اطراف|بگرد)/.test(s)){scanBLE();return}if(/وای.?فای|wifi/.test(s)&&/(اسکن|شبکه|پیدا)/.test(s)){if(native&&typeof native.scanWifiNetworks==='function'){native.scanWifiNetworks();log('درخواست اسکن شبکه‌های وای‌فای به APK ارسال شد؛ اندروید ممکن است مجوز مکان/دستگاه‌های نزدیک بخواهد.');}else openSettings('wifi');return}if(/nfc/.test(s)&&/(بخوان|خواندن|اسکن|تگ)/.test(s)){if(native&&typeof native.startNfcScan==='function'){native.startNfcScan();log('خواندن NFC درخواست شد؛ گوشی باید NFC داشته باشد و تگ نزدیک شود.');}else openSettings('nfc');return}if(/nfc/.test(s)){openSettings('nfc');return}if(/تنظیمات/.test(s)){openSettings('settings');return}if(/دوربین|camera/.test(s)){openSettings('camera');return}const apps=[['تلگرام','org.telegram.messenger'],['telegram','org.telegram.messenger'],['واتساپ','com.whatsapp'],['whatsapp','com.whatsapp'],['یوتیوب','com.google.android.youtube'],['youtube','com.google.android.youtube'],['کروم','com.android.chrome'],['chrome','com.android.chrome'],['اینستاگرام','com.instagram.android'],['instagram','com.instagram.android'],['نقشه','com.google.android.apps.maps']];for(const [name,pkg] of apps){if(s.includes(name)){openIntent(pkg);return}}log('این فرمان در نسخه HTML فعلی پشتیبانی نمی‌شود. برای جلوگیری از گزارش اشتباه، هیچ عملیاتی انجام‌شده اعلام نشد. برای تماس با نام مخاطب، مرورگر باید Contact Picker را پشتیبانی کند؛ در غیر این صورت نسخه APK بومی لازم است.');}
+window.onNativeDevices=function(title,items){const box=$('devices');box.innerHTML='';(items||[]).forEach(item=>{const el=document.createElement('div');el.className='device';el.textContent=item;box.appendChild(el)});log(title);};window.onNfcTag=function(data){log('تگ NFC خوانده شد:\n'+data);};const ns=$('nativeStatus');if(window.TodaranAndroid||window.Android){ns.textContent='پل بومی اندروید شناسایی شد. قابلیت‌ها در دسترس‌اند؛ هر عملیات حساس باید تأیید نهایی بگیرد.';}
+$('wifiScan').onclick=()=>{if(window.TodaranAndroid&&typeof window.TodaranAndroid.scanWifiNetworks==='function'){window.TodaranAndroid.scanWifiNetworks();log('درخواست اسکن وای‌فای ارسال شد؛ نتیجه از APK دریافت می‌شود.')}else{log('اسکن واقعی شبکه‌های وای‌فای فقط در APK بومی و در محدوده مجاز اندروید امکان‌پذیر است.');}};$('nfcScan').onclick=()=>{if(window.TodaranAndroid&&typeof window.TodaranAndroid.startNfcScan==='function'){window.TodaranAndroid.startNfcScan();log('گوشی را به تگ NFC نزدیک کن.')}else{log('خواندن تگ NFC به APK بومی و سخت‌افزار NFC نیاز دارد.');}};$('run').onclick=run;$('cmd').addEventListener('keydown',e=>{if(e.key==='Enter')run()});$('voice').onclick=voice;$('ble').onclick=scanBLE;$('perm').onclick=permissions;$('wifi').onclick=()=>openSettings('wifi');$('nfc').onclick=()=>openSettings('nfc');$('camera').onclick=()=>openSettings('camera');$('settings').onclick=()=>openSettings('settings');
+</script></body></html>
