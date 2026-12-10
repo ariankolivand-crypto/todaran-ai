@@ -192,7 +192,24 @@ if(uniqueApps.length>1){
   if(top.length===1){openIntent(top[0].pkg);return}
   log('چند برنامه با این نام پیدا شد: '+top.map(a=>a.label).join('، ')+'\\nنام دقیق برنامه را بگو تا همان را باز کنم.');return;
 }
-log('این فرمان در نسخه HTML فعلی پشتیبانی نمی‌شود. برای جلوگیری از گزارش اشتباه، هیچ عملیاتی انجام‌شده اعلام نشد. برای تماس با نام مخاطب، مرورگر باید Contact Picker را پشتیبانی کند؛ در غیر این صورت نسخه APK بومی لازم است.');}
+
+// Online fallback asks permission first and sends only the one app name typed.
+const requestedName=s.replace(/^(برو به|برو|باز کن|بازکردن|اجرا کن|برنامه)\\s*/,'').trim().slice(0,60);
+if(requestedName && confirm('برای پیدا کردن نام «'+requestedName+'» فقط همین عبارت به سرور توداران ارسال شود؟ فهرست برنامه‌های نصب‌شده یا اطلاعات گوشی ارسال نمی‌شود.')){
+  try{
+    const response=await fetch('/api/app-lookup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:requestedName})});
+    const result=await response.json();
+    if(response.ok && result.found && result.packageName){
+      if(installedApps.some(a=>a.packageName===result.packageName)){openIntent(result.packageName);return;}
+      log('نام برنامه شناسایی شد، اما این برنامه در فهرست برنامه‌های قابل اجرای گوشی پیدا نشد.');
+      return;
+    }
+    log('برای این نام، شناسه مطمئنی پیدا نشد. نام دقیق‌تر برنامه را امتحان کن.');
+  }catch(e){log('اتصال به سرویس تشخیص برنامه برقرار نشد؛ تطبیق محلی همچنان فعال است.');}
+}else{
+  log('جست‌وجوی آنلاین لغو شد؛ هیچ اطلاعاتی ارسال نشد.');
+}
+}
 window.onNativeDevices=function(title,items){const box=$('devices');box.innerHTML='';(items||[]).forEach(item=>{const el=document.createElement('div');el.className='device';el.textContent=item;box.appendChild(el)});log(title);};window.onNfcTag=function(data){log('تگ NFC خوانده شد:\n'+data);};const ns=$('nativeStatus');if(window.TodaranAndroid||window.Android){ns.textContent='پل بومی اندروید شناسایی شد. قابلیت‌ها در دسترس‌اند؛ هر عملیات حساس باید تأیید نهایی بگیرد.';}
 $('wifiScan').onclick=()=>{if(window.TodaranAndroid&&typeof window.TodaranAndroid.scanWifiNetworks==='function'){window.TodaranAndroid.scanWifiNetworks();log('درخواست اسکن وای‌فای ارسال شد؛ نتیجه از APK دریافت می‌شود.')}else{log('اسکن واقعی شبکه‌های وای‌فای فقط در APK بومی و در محدوده مجاز اندروید امکان‌پذیر است.');}};$('nfcScan').onclick=()=>{if(window.TodaranAndroid&&typeof window.TodaranAndroid.startNfcScan==='function'){window.TodaranAndroid.startNfcScan();log('گوشی را به تگ NFC نزدیک کن.')}else{log('خواندن تگ NFC به APK بومی و سخت‌افزار NFC نیاز دارد.');}};$('run').onclick=run;$('cmd').addEventListener('keydown',e=>{if(e.key==='Enter')run()});$('voice').onclick=voice;$('ble').onclick=scanBLE;$('perm').onclick=permissions;$('wifi').onclick=()=>openSettings('wifi');$('nfc').onclick=()=>openSettings('nfc');$('camera').onclick=()=>openSettings('camera');$('settings').onclick=()=>openSettings('settings');
 </script></body></html>
