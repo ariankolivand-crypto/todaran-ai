@@ -115,6 +115,20 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
         runOnUiThread { Toast.makeText(this, message, Toast.LENGTH_LONG).show() }
     }
 
+    private fun launchInstalledApp(packageName: String): Boolean {
+        val allowed = setOf(
+            "org.telegram.messenger", "com.whatsapp", "com.google.android.youtube",
+            "com.android.chrome", "com.instagram.android", "com.google.android.apps.maps"
+        )
+        if (packageName !in allowed) return false
+        return try {
+            val launch = packageManager.getLaunchIntentForPackage(packageName) ?: return false
+            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            startActivity(launch)
+            true
+        } catch (_: Exception) { false }
+    }
+
     private fun requestWithExplanation(permissions: Array<String>, explanation: String, onGranted: () -> Unit) {
         val missing = permissions.distinct().filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
         if (missing.isEmpty()) { onGranted(); return }
@@ -415,6 +429,9 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
     }
 
     inner class TodaranAndroidBridge {
+        @JavascriptInterface fun openInstalledApp(packageName: String): Boolean {
+            return this@MainActivity.launchInstalledApp(packageName)
+        }
         @JavascriptInterface fun callContactByNameWithConfirmation(name: String) { runOnUiThread { this@MainActivity.findContactAndConfirm(name) } }
         @JavascriptInterface fun callNumberWithConfirmation(number: String) { runOnUiThread { this@MainActivity.confirmCallNumber(number) } }
         @JavascriptInterface fun sendSmsWithConfirmation(number: String, body: String) { runOnUiThread { this@MainActivity.confirmSms(number, body) } }
